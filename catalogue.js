@@ -3,7 +3,7 @@ window.CATALOGUE = [
  {
   "id": "cyc3c10e",
   "niv": "6e",
-  "type": "cycle3",
+  "type": "calcul",
   "titre": "Compléments à 10 et à 100",
   "fichier": "6e-cycle3-complements-a-10-et-a-100.pdf",
   "le": "2026-12-22"
@@ -11,7 +11,7 @@ window.CATALOGUE = [
  {
   "id": "cyc3c10c",
   "niv": "6e",
-  "type": "cycle3",
+  "type": "calcul",
   "titre": "Compléments à 10 et à 100 – corrigé",
   "fichier": "6e-cycle3-complements-a-10-et-a-100-corrige.pdf",
   "le": "2026-12-22"
@@ -19,7 +19,7 @@ window.CATALOGUE = [
  {
   "id": "my0dec01",
   "niv": "6e",
-  "type": "cycle3",
+  "type": "calcul",
   "titre": "Les nombres décimaux · 55 exercices, corrections dépliables",
   "fichier": "6e-exercices-nombres-decimaux-corrections-depliables.html",
   "le": "2026-12-22"
@@ -27,7 +27,7 @@ window.CATALOGUE = [
  {
   "id": "my0dec02",
   "niv": "6e",
-  "type": "cycle3",
+  "type": "calcul",
   "titre": "Les nombres décimaux · 55 exercices, corrigé à la fin",
   "fichier": "6e-exercices-nombres-decimaux-corrige-a-la-fin.html",
   "le": "2026-12-22"

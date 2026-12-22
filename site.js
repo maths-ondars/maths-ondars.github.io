@@ -2,11 +2,12 @@
   var TOUT = window.CATALOGUE || [];
   // Onglets : les thèmes ; sous-onglets : les classes. « prevu » : thème affiché même sans document (« À venir »).
   // 4e élément facultatif : les seules classes du thème (une seule classe : pas de sous-onglets).
-  var THEMES = [['calcul', 'Calcul', true], ['litteral', 'Calcul littéral', true], ['fonctions', 'Fonctions', true, ['4e', '3e']], ['reperage', 'Repérage', true], ['proportionnalite', 'Proportionnalité', true],['lecons', 'Leçons', true], ['brevet', 'Brevet', true, ['3e']], ['cycle3', 'Cycle 3', true, ['6e']],
-    ['revisions', 'Révisions'], ['exercices', 'Exercices'], ['auto', 'Automatismes du brevet'], ['eval', 'Évaluations passées'], ['autre', 'Autres documents'],
+  // « Cycle 3 » : géométrie originale, énigmes, cahiers de vacances ; les feuilles de calcul de 6e vont dans « Calcul ».
+  var THEMES = [['lecons', 'Leçons', true], ['calcul', 'Calcul', true], ['litteral', 'Calcul littéral', true], ['proportionnalite', 'Proportionnalité et fonctions', true], ['reperage', 'Repérage', true],
+    ['cycle3', 'Cycle 3', true, ['6e']], ['revisions', 'Révisions'], ['brevet', 'Brevet', true, ['3e']], ['exercices', 'Exercices'], ['auto', 'Automatismes du brevet'], ['eval', 'Évaluations passées'], ['autre', 'Autres documents'],
     ['voir', 'À voir', true, ['tous']]]; // « À voir » : liens vers d'autres sites (champ « lien » du catalogue), pour toutes les classes
-  // Types du catalogue réunis dans un même onglet ; les anciens liens (#vacances-6e, #fiche-3e) y mènent aussi
-  var REUNIS = { vacances: 'revisions', fiche: 'revisions' };
+  // Types du catalogue réunis dans un même onglet ; les anciens liens (#vacances-6e, #fiche-3e, #fonctions-4e) y mènent aussi
+  var REUNIS = { vacances: 'revisions', fiche: 'revisions', fonctions: 'proportionnalite' };
   function theme(t) { return REUNIS[t] || t; }
   var CLASSES = [['6e', '6e'], ['5e', '5e'], ['4e', '4e'], ['3e', '3e']];
   var CORR = / – corrigé$/;
