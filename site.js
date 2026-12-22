@@ -3,8 +3,11 @@
   // Onglets : les thèmes ; sous-onglets : les classes. « prevu » : thème affiché même sans document (« À venir »).
   // 4e élément facultatif : les seules classes du thème (une seule classe : pas de sous-onglets).
   var THEMES = [['calcul', 'Calcul', true], ['litteral', 'Calcul littéral', true], ['fonctions', 'Fonctions', true, ['4e', '3e']], ['reperage', 'Repérage', true], ['proportionnalite', 'Proportionnalité', true],['lecons', 'Leçons', true], ['brevet', 'Brevet', true, ['3e']], ['cycle3', 'Cycle 3', true, ['6e']],
-    ['vacances', 'Révisions de vacances'], ['fiche', 'Fiches de révision'], ['exercices', 'Exercices'], ['auto', 'Automatismes du brevet'], ['eval', 'Évaluations passées'], ['autre', 'Autres documents'],
+    ['revisions', 'Révisions'], ['exercices', 'Exercices'], ['auto', 'Automatismes du brevet'], ['eval', 'Évaluations passées'], ['autre', 'Autres documents'],
     ['voir', 'À voir', true, ['tous']]]; // « À voir » : liens vers d'autres sites (champ « lien » du catalogue), pour toutes les classes
+  // Types du catalogue réunis dans un même onglet ; les anciens liens (#vacances-6e, #fiche-3e) y mènent aussi
+  var REUNIS = { vacances: 'revisions', fiche: 'revisions' };
+  function theme(t) { return REUNIS[t] || t; }
   var CLASSES = [['6e', '6e'], ['5e', '5e'], ['4e', '4e'], ['3e', '3e']];
   var CORR = / – corrigé$/;
   // Corrigés visibles mais non cliquables (grisés) tant que CORRIGES_OUVERTS vaut false ; mettre true pour les rouvrir
@@ -13,7 +16,7 @@
   function el(t, txt) { var e = document.createElement(t); if (txt) e.textContent = txt; return e; }
   function lien(href, txt) { var a = el('a', txt); a.href = href; return a; }
   function pdf(d) { return 'pdf/' + encodeURIComponent(d.fichier); }
-  function docs(th, c) { return TOUT.filter(function (d) { return d.type === th && (!c || d.niv === c); }); }
+  function docs(th, c) { return TOUT.filter(function (d) { return theme(d.type) === th && (!c || d.niv === c); }); }
   // Animation en boucle devant le titre (champ « gif » du catalogue)
   function anim(n) { var i = el('img'); i.src = 'gif/' + n + '.gif'; i.alt = ''; i.width = i.height = 96; i.loading = 'lazy'; return i; }
   // Une ligne par feuille ; son corrigé (même titre suivi de « – corrigé ») est mis sur la même ligne
@@ -37,7 +40,7 @@
   function montrer() {
     var pos = navT.scrollLeft;
     var h = location.hash.slice(1).split('-'), vus = THEMES.filter(function (t) { return t[2] || docs(t[0]).length; });
-    var th = vus.filter(function (t) { return t[0] === h[0]; })[0] || vus[0];
+    var th = vus.filter(function (t) { return t[0] === theme(h[0]); })[0] || vus[0];
     var cls = th[3] ? th[3].map(function (c) { return [c, c]; }) : CLASSES;
     var avec = cls.filter(function (c) { return docs(th[0], c[0]).length; });
     var cl = cls.filter(function (c) { return c[0] === h[1]; })[0] || avec[0] || cls[0];
