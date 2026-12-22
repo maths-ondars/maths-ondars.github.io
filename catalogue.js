@@ -471,8 +471,8 @@ window.CATALOGUE = [
   "id": "lec6dec2",
   "niv": "6e",
   "type": "lecons",
-  "titre": "Nombres décimaux (version sobre)",
-  "fichier": "6e-lecons-nombres-decimaux-sobre.pdf",
+  "titre": "Nombres décimaux",
+  "fichier": "6e-lecons-les-nombres-decimaux.pdf",
   "le": "2026-12-22"
  },
  {
