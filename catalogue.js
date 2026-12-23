@@ -484,12 +484,60 @@ window.CATALOGUE = [
   "le": "2026-12-22"
  },
  {
+  "id": "lec6fra1",
+  "niv": "6e",
+  "type": "lecons",
+  "titre": "Ordre et opérations sur les fractions",
+  "fichier": "6e-lecons-ordre-et-operations-sur-les-fractions.pdf",
+  "le": "2026-12-23"
+ },
+ {
+  "id": "lec6ang2",
+  "niv": "6e",
+  "type": "lecons",
+  "titre": "Mesurer et construire un angle",
+  "fichier": "6e-lecons-mesurer-et-construire-un-angle.pdf",
+  "le": "2026-12-23"
+ },
+ {
+  "id": "lec6dec3",
+  "niv": "6e",
+  "type": "lecons",
+  "titre": "Calculer avec des nombres décimaux",
+  "fichier": "6e-lecons-calculer-avec-des-nombres-decimaux.pdf",
+  "le": "2026-12-23"
+ },
+ {
+  "id": "lec6tri1",
+  "niv": "6e",
+  "type": "lecons",
+  "titre": "Triangles et longueurs",
+  "fichier": "6e-lecons-triangles-et-longueurs.pdf",
+  "le": "2026-12-23"
+ },
+ {
   "id": "lec5rel1",
   "niv": "5e",
   "type": "lecons",
   "titre": "Nombres relatifs (1re partie)",
   "fichier": "5e-lecons-nombres-relatifs-1re-partie.pdf",
   "le": "2026-12-22"
+ },
+ {
+  "id": "lec5sym1",
+  "niv": "5e",
+  "type": "lecons",
+  "titre": "Symétrie centrale (1re partie)",
+  "fichier": "5e-lecons-symetrie-centrale-1re-partie.pdf",
+  "le": "2026-12-23"
+ },
+ {
+  "id": "lec5sta1",
+  "niv": "5e",
+  "type": "lecons",
+  "titre": "Statistiques",
+  "fichier": "5e-lecons-statistiques.pdf",
+  "le": "2026-12-23"
  },
  {
   "id": "lec4don1",
@@ -530,6 +578,14 @@ window.CATALOGUE = [
   "titre": "Théorème de Pythagore (en une page)",
   "fichier": "4e-lecons-theoreme-de-pythagore-une-page.pdf",
   "le": "2026-12-22"
+ },
+ {
+  "id": "lec4div1",
+  "niv": "4e",
+  "type": "lecons",
+  "titre": "Diviser des fractions",
+  "fichier": "4e-lecons-diviser-des-fractions.pdf",
+  "le": "2026-12-23"
  },
  {
   "id": "lec4ega1",
