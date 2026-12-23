@@ -1322,5 +1322,21 @@ window.CATALOGUE = [
   "titre": "Le Théorème du perroquet, de Denis Guedj · présentation du livre (INA, 1998)",
   "lien": "https://www.ina.fr/ina-eclaire-actu/video/cpc98007842/denis-guedj-le-theoreme-du-perroquet",
   "le": "2026-12-23"
+ },
+ {
+  "id": "voirgalois",
+  "niv": "tous",
+  "type": "voir",
+  "titre": "Évariste Galois · épisode 16 de la série « Mmm ! », par Very Math Trip",
+  "lien": "https://www.youtube.com/watch?v=PtoKY2vTTGQ",
+  "le": "2026-12-23"
+ },
+ {
+  "id": "voirpi",
+  "niv": "tous",
+  "type": "voir",
+  "titre": "Carnets de voyages du nombre pi · vidéo de Micmaths",
+  "lien": "https://www.youtube.com/watch?v=A6FWL6_Yp94",
+  "le": "2026-12-23"
  }
 ];
