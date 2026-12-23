@@ -1078,7 +1078,7 @@ window.CATALOGUE = [
  {
   "id": "bacfo1",
   "niv": "tle",
-  "type": "brevet",
+  "type": "bac",
   "titre": "Fonctions : 86 exercices du bac, spécialité maths (2021 à 2026)",
   "fichier": "terminale-bac-fonctions.pdf",
   "le": "2026-12-23"
@@ -1086,7 +1086,7 @@ window.CATALOGUE = [
  {
   "id": "bacfo1c",
   "niv": "tle",
-  "type": "brevet",
+  "type": "bac",
   "titre": "Fonctions : 86 exercices du bac, spécialité maths (2021 à 2026) – corrigé",
   "fichier": "terminale-bac-fonctions-corrige.pdf",
   "le": "2026-12-23"
@@ -1094,7 +1094,7 @@ window.CATALOGUE = [
  {
   "id": "bacsu1",
   "niv": "tle",
-  "type": "brevet",
+  "type": "bac",
   "titre": "Suites : 125 exercices du bac, spécialité maths (2021 à 2026)",
   "fichier": "terminale-bac-suites.pdf",
   "le": "2026-12-23"
@@ -1102,7 +1102,7 @@ window.CATALOGUE = [
  {
   "id": "bacsu1c",
   "niv": "tle",
-  "type": "brevet",
+  "type": "bac",
   "titre": "Suites : 125 exercices du bac, spécialité maths (2021 à 2026) – corrigé",
   "fichier": "terminale-bac-suites-corrige.pdf",
   "le": "2026-12-23"
@@ -1110,7 +1110,7 @@ window.CATALOGUE = [
  {
   "id": "bacpe1",
   "niv": "tle",
-  "type": "brevet",
+  "type": "bac",
   "titre": "Primitives et équations différentielles : 46 exercices du bac, spécialité maths (2021 à 2026)",
   "fichier": "terminale-bac-primitives-equations-differentielles.pdf",
   "le": "2026-12-23"
@@ -1118,7 +1118,7 @@ window.CATALOGUE = [
  {
   "id": "bacpe1c",
   "niv": "tle",
-  "type": "brevet",
+  "type": "bac",
   "titre": "Primitives et équations différentielles : 46 exercices du bac, spécialité maths (2021 à 2026) – corrigé",
   "fichier": "terminale-bac-primitives-equations-differentielles-corrige.pdf",
   "le": "2026-12-23"

@@ -4,7 +4,7 @@
   // 4e élément facultatif : les seules classes du thème (une seule classe : pas de sous-onglets).
   // « Cycle 3 » : géométrie originale, énigmes, cahiers de vacances ; les feuilles de calcul de 6e vont dans « Calcul ».
   var THEMES = [['lecons', 'Leçons', true], ['calcul', 'Calcul', true], ['litteral', 'Calcul littéral', true], ['proportionnalite', 'Proportionnalité et fonctions', true], ['reperage', 'Repérage', true],
-    ['cycle3', 'Cycle 3', true, ['6e']], ['revisions', 'Révisions'], ['brevet', 'Brevet et bac', true, [['3e', 'Brevet (3e)'], ['tle', 'Bac (Terminale)']]], ['particuliers', 'Cours particuliers', true], ['superieur', 'Études supérieures', true, ['sup']], ['exercices', 'Exercices'], ['auto', 'Automatismes du brevet'], ['eval', 'Évaluations passées'], ['autre', 'Autres documents'],
+    ['cycle3', 'Cycle 3', true, ['6e']], ['revisions', 'Révisions'], ['brevet', 'Brevet', true, ['3e']], ['bac', 'Bac', true, [['tle', 'Terminale']]], ['particuliers', 'Cours particuliers', true], ['superieur', 'Études supérieures', true, ['sup']], ['exercices', 'Exercices'], ['auto', 'Automatismes du brevet'], ['eval', 'Évaluations passées'], ['autre', 'Autres documents'],
     ['voir', 'À voir', true, [['tous', 'Vidéos et sites'], ['medias', 'Erreurs dans les médias']]]]; // « À voir » : liens vers d'autres sites (champ « lien » du catalogue), pour toutes les classes ; « medias » : voir medias.js
   // Types du catalogue réunis dans un même onglet ; les anciens liens (#vacances-6e, #fiche-3e, #fonctions-4e) y mènent aussi
   var REUNIS = { vacances: 'revisions', fiche: 'revisions', fonctions: 'proportionnalite' };
