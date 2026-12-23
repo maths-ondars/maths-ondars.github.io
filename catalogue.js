@@ -511,7 +511,7 @@ window.CATALOGUE = [
   "id": "lec4pyt1",
   "niv": "4e",
   "type": "lecons",
-  "titre": "Réciproque du théorème de Pythagore",
+  "titre": "Théorème de Pythagore (réciproque)",
   "fichier": "4e-lecons-reciproque-du-theoreme-de-pythagore.pdf",
   "le": "2026-12-22"
  },
