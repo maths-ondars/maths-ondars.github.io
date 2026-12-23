@@ -1314,5 +1314,13 @@ window.CATALOGUE = [
   "titre": "Tout est mathématique · conférence de Cédric Villani à HEC Paris",
   "lien": "https://www.youtube.com/watch?v=rLFUnCUyPko",
   "le": "2026-12-22"
+ },
+ {
+  "id": "voirguedj",
+  "niv": "tous",
+  "type": "voir",
+  "titre": "Le Théorème du perroquet, de Denis Guedj · présentation du livre (INA, 1998)",
+  "lien": "https://www.ina.fr/ina-eclaire-actu/video/cpc98007842/denis-guedj-le-theoreme-du-perroquet",
+  "le": "2026-12-23"
  }
 ];
