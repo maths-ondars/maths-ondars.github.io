@@ -1370,5 +1370,13 @@ window.CATALOGUE = [
   "titre": "Fractions, équations, distributivité et exercices de brevet – corrigé",
   "fichier": "3e-cours-particuliers-fractions-equations-brevet-corrige.pdf",
   "le": "2026-12-23"
+ },
+ {
+  "id": "supgrp",
+  "niv": "sup",
+  "type": "superieur",
+  "titre": "Les groupes · cours avec les vidéos de Maths Adultes",
+  "fichier": "superieur-cours-les-groupes.pdf",
+  "le": "2026-12-23"
  }
 ];
