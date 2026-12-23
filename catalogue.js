@@ -1338,5 +1338,37 @@ window.CATALOGUE = [
   "titre": "Carnets de voyages du nombre pi · vidéo de Micmaths",
   "lien": "https://www.youtube.com/watch?v=A6FWL6_Yp94",
   "le": "2026-12-23"
+ },
+ {
+  "id": "part5pri",
+  "niv": "5e",
+  "type": "particuliers",
+  "titre": "Priorités opératoires",
+  "fichier": "5e-cours-particuliers-priorites-operatoires.pdf",
+  "le": "2026-12-23"
+ },
+ {
+  "id": "part5pric",
+  "niv": "5e",
+  "type": "particuliers",
+  "titre": "Priorités opératoires – corrigé",
+  "fichier": "5e-cours-particuliers-priorites-operatoires-corrige.pdf",
+  "le": "2026-12-23"
+ },
+ {
+  "id": "part3fra",
+  "niv": "3e",
+  "type": "particuliers",
+  "titre": "Fractions, équations, distributivité et exercices de brevet",
+  "fichier": "3e-cours-particuliers-fractions-equations-brevet.pdf",
+  "le": "2026-12-23"
+ },
+ {
+  "id": "part3frac",
+  "niv": "3e",
+  "type": "particuliers",
+  "titre": "Fractions, équations, distributivité et exercices de brevet – corrigé",
+  "fichier": "3e-cours-particuliers-fractions-equations-brevet-corrige.pdf",
+  "le": "2026-12-23"
  }
 ];
