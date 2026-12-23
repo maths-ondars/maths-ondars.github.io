@@ -5,7 +5,7 @@
   // « Cycle 3 » : géométrie originale, énigmes, cahiers de vacances ; les feuilles de calcul de 6e vont dans « Calcul ».
   var THEMES = [['lecons', 'Leçons', true], ['calcul', 'Calcul', true], ['litteral', 'Calcul littéral', true], ['proportionnalite', 'Proportionnalité et fonctions', true], ['reperage', 'Repérage', true],
     ['cycle3', 'Cycle 3', true, ['6e']], ['revisions', 'Révisions'], ['brevet', 'Brevet', true, ['3e']], ['exercices', 'Exercices'], ['auto', 'Automatismes du brevet'], ['eval', 'Évaluations passées'], ['autre', 'Autres documents'],
-    ['voir', 'À voir', true, ['tous']]]; // « À voir » : liens vers d'autres sites (champ « lien » du catalogue), pour toutes les classes
+    ['voir', 'À voir', true, [['tous', 'Vidéos et sites'], ['medias', 'Erreurs dans les médias']]]]; // « À voir » : liens vers d'autres sites (champ « lien » du catalogue), pour toutes les classes ; « medias » : voir medias.js
   // Types du catalogue réunis dans un même onglet ; les anciens liens (#vacances-6e, #fiche-3e, #fonctions-4e) y mènent aussi
   var REUNIS = { vacances: 'revisions', fiche: 'revisions', fonctions: 'proportionnalite' };
   function theme(t) { return REUNIS[t] || t; }
@@ -36,23 +36,66 @@
     a.target = '_blank'; a.rel = 'noopener'; p.appendChild(a); s.appendChild(p);
     return s;
   }
+  // Erreurs de maths dans les médias (données : medias.js) : filtre par notion, explication à dérouler, liens vers les sources
+  var NOTIONS = [['', 'Tout'], ['pct', 'Pourcentages'], ['graph', 'Graphiques'], ['nb', 'Nombres et unités'], ['geo', 'Géométrie'], ['calc', 'Calcul et probabilités']], notion = '';
+  var MOIS = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juill.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
+  function ailleurs(href, txt) { var a = lien(href, txt); a.target = '_blank'; a.rel = 'noopener'; return a; }
+  // Espaces insécables : nombres, unités, signes de calcul et ponctuation ne sont pas coupés en fin de ligne
+  function insec(t) { return t.replace(/(\d) (?=\d{3}(?!\d))/g, '$1\u00a0').replace(/ (?=[;:!?%»€£$÷×])/g, '\u00a0').replace(/([«≈=÷×]) /g, '$1\u00a0').replace(/(\d) (?=(?:mm|cm|dm|m|m²|m³|km|g|kg|ml|h|ans?|mois|kcal|points?|millions?|milliards?)(?![\wà-ÿ]))/g, '$1\u00a0'); }
+  // Image d'un exemple : photo, ou capture d'une vidéo (arrêtée à l'instant k, sans lecteur), chargée à l'approche ; un clic l'agrandit
+  var veille = window.IntersectionObserver && new IntersectionObserver(function (E) { E.forEach(function (x) { if (x.isIntersecting) { veille.unobserve(x.target); x.target.charger(); } }); }, { rootMargin: '500px' });
+  function image(m) {
+    var b = el('button'), c = el('span'), i = el(m.v ? 'video' : 'img'), z = m.z || [0, 0, 1, 1];
+    b.type = 'button'; b.className = 'image'; b.setAttribute('aria-label', 'Agrandir l’image : ' + m.t);
+    if (m.v) { i.muted = true; i.preload = 'metadata'; i.setAttribute('playsinline', ''); i.tabIndex = -1; } else i.alt = m.q;
+    i.style.cssText = 'width:' + 100 / z[2] + '%;height:' + 100 / z[3] + '%;left:' + -100 * z[0] / z[2] + '%;top:' + -100 * z[1] / z[3] + '%';
+    i.onload = i.onloadedmetadata = function () { c.style.setProperty('--r', (i.naturalWidth || i.videoWidth) * z[2] / ((i.naturalHeight || i.videoHeight) * z[3])); };
+    i.onerror = function () { b.className += ' absente'; };
+    b.charger = function () { i.src = m.v ? 'https://mathix.org/video/problemes_ouverts/' + m.v + '#t=' + m.k : /^http/.test(m.i) ? m.i : 'https://mathix.org/linux/wp-content/uploads/' + m.i; };
+    b.onclick = function () { b.classList.toggle('grande'); }; b.onblur = function () { b.classList.remove('grande'); }; b.onkeydown = function (e) { if (e.key === 'Escape') b.classList.remove('grande'); };
+    c.appendChild(i); b.appendChild(c); if (veille) veille.observe(b); else b.charger();
+    return b;
+  }
+  function exemple(m) {
+    var li = el('li'), j = m.d.split('-'), i = el('p', [m.s, (j[1] ? MOIS[j[1] - 1] + ' ' : '') + j[0], m.c].join(' · ')), h = el('h2', insec(m.t)), de = el('details');
+    i.className = 'info'; i.appendChild(document.createTextNode(' · ')); i.appendChild(ailleurs(m.u || 'https://mathix.org/linux/archives/' + m.m, 'source'));
+    de.appendChild(el('summary', 'L’erreur')); de.appendChild(el('p', insec(m.e)));
+    [image(m), h, i, el('p', insec(m.q)), de].forEach(function (e) { li.appendChild(e); });
+    return li;
+  }
+  function medias() {
+    var s = el('section'), p = el('p', insec('La télévision, la presse et la publicité se trompent aussi : restez vigilants ! Regardez chaque image, cherchez ce qui ne va pas, puis déroulez « L’erreur ». Un clic agrandit l’image.'));
+    var f = el('div'), corps = el('ul'), c = el('p', 'La plupart de ces exemples ont été réunis par Arnaud Durand et les contributeurs de Mathix : ');
+    s.className = 'medias'; f.className = 'filtres'; f.setAttribute('role', 'group'); f.setAttribute('aria-label', 'Notion'); c.className = 'info';
+    function remplir() {
+      corps.textContent = '';
+      [].forEach.call(f.children, function (b, i) { b.setAttribute('aria-pressed', NOTIONS[i][0] === notion); });
+      (window.MEDIAS || []).forEach(function (m) { if (!notion || m.n === notion) corps.appendChild(exemple(m)); });
+    }
+    NOTIONS.forEach(function (n) { var b = el('button', n[1]); b.type = 'button'; b.onclick = function () { notion = n[0]; remplir(); }; f.appendChild(b); });
+    c.appendChild(ailleurs('https://mathix.org/linux/categorie/travail-sur-erreur', 'toute la collection')); c.appendChild(document.createTextNode('.'));
+    [p, f, corps, c].forEach(function (e) { s.appendChild(e); }); remplir();
+    return s;
+  }
   // Petit écran : la ligne d'onglets défile ; le bord droit s'estompe tant qu'il reste des onglets à droite
   function bord() { navT.className = navT.scrollLeft + navT.clientWidth < navT.scrollWidth - 2 ? 'suite' : ''; }
   function montrer() {
     var pos = navT.scrollLeft;
     var h = location.hash.slice(1).split('-'), vus = THEMES.filter(function (t) { return t[2] || docs(t[0]).length; });
     var th = vus.filter(function (t) { return t[0] === theme(h[0]); })[0] || vus[0];
-    var cls = th[3] ? th[3].map(function (c) { return [c, c]; }) : CLASSES;
+    var cls = th[3] ? th[3].map(function (c) { return typeof c === 'string' ? [c, c] : c; }) : CLASSES;
     var avec = cls.filter(function (c) { return docs(th[0], c[0]).length; });
     var cl = cls.filter(function (c) { return c[0] === h[1]; })[0] || avec[0] || cls[0];
     navT.textContent = navC.textContent = liste.textContent = '';
     navC.style.display = cls.length < 2 ? 'none' : '';
     // Changer de thème garde la classe choisie, si ce thème a des documents pour elle
     vus.forEach(function (t) { var a = lien('#' + t[0] + (cls.length > 1 && docs(t[0], cl[0]).length ? '-' + cl[0] : ''), t[1]); if (t === th) a.setAttribute('aria-current', 'page'); navT.appendChild(a); });
-    cls.forEach(function (c) { var a = lien('#' + th[0] + '-' + c[0], c[1]); if (!docs(th[0], c[0]).length) a.className = 'vide'; if (c === cl) a.setAttribute('aria-current', 'page'); navC.appendChild(a); });
+    cls.forEach(function (c) { var a = lien('#' + th[0] + '-' + c[0], c[1]); if (!docs(th[0], c[0]).length && c[0] !== 'medias') a.className = 'vide'; if (c === cl) a.setAttribute('aria-current', 'page'); navC.appendChild(a); });
+    navC.setAttribute('aria-label', th[0] === 'voir' ? 'Rubrique' : 'Classe');
     var tous = docs(th[0], cl[0]), cadres = tous.filter(function (d) { return d.iframe; }), L = tous.filter(function (d) { return !d.iframe; });
     var seuls = L.filter(function (d) { return !CORR.test(d.titre) || !L.some(function (x) { return x.titre === d.titre.replace(CORR, ''); }); });
     if (seuls.length) { var u = el('ul'); seuls.forEach(function (d) { u.appendChild(ligne(d, L)); }); liste.appendChild(u); }
+    else if (cl[0] === 'medias') liste.appendChild(medias());
     else if (!cadres.length) { var p = el('p', 'À venir.'); p.className = 'rien'; liste.appendChild(p); }
     cadres.forEach(function (d) { liste.appendChild(cadre(d)); });
     // L'onglet choisi reste visible dans la ligne
