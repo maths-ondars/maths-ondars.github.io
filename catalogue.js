@@ -1388,6 +1388,14 @@ window.CATALOGUE = [
   "le": "2026-12-23"
  },
  {
+  "id": "voirkobipy",
+  "niv": "tous",
+  "type": "voir",
+  "titre": "En quoi l’intégrale de Lebesgue est-elle supérieure à celle de Riemann ? · vidéo de KobiPy",
+  "lien": "https://www.youtube.com/watch?v=Oigh-j52CqE",
+  "le": "2026-12-24"
+ },
+ {
   "id": "part5pri",
   "niv": "5e",
   "type": "particuliers",
