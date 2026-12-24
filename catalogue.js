@@ -1340,6 +1340,14 @@ window.CATALOGUE = [
   "le": "2026-12-22"
  },
  {
+  "id": "voirquelmath",
+  "niv": "tous",
+  "type": "voir",
+  "titre": "Quel mathématicien es-tu ? · questionnaire pour mieux connaître ta façon de travailler",
+  "lien": "quel-mathematicien.html",
+  "le": "2026-12-24"
+ },
+ {
   "id": "voirarte",
   "niv": "tous",
   "type": "voir",

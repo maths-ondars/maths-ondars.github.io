@@ -1,0 +1,62 @@
+/* « Quel mathématicien es-tu ? » : mêmes couleurs neutres que le site (blanc, noir, gris) */
+* { box-sizing: border-box; }
+:root { --texte: #1a1a1a; --gris: #595959; --trait: #dedede; }
+body { margin: 0; background: #fff; color: var(--texte); font: 18px/1.55 "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; }
+a { color: inherit; } :focus-visible { outline: 2px solid var(--texte); outline-offset: 3px; }
+html { scrollbar-gutter: stable; } header { padding: 14px clamp(16px, 4vw, 56px); border-bottom: 1px solid var(--trait); font-size: 16px; } header a { color: var(--gris); text-decoration: none; } header a:hover { color: var(--texte); text-decoration: underline; }
+main { max-width: 940px; margin: 0 auto; padding: clamp(24px, 5vw, 52px) clamp(16px, 4vw, 40px) 72px; }
+h1, h2, h3 { font-weight: 600; line-height: 1.2; text-wrap: balance; margin: 0; } h1 { font-size: clamp(32px, 5.4vw, 52px); letter-spacing: -.01em; }
+h2 { font-size: 25px; margin: 56px 0 18px; } h3 { font-size: 19px; }
+p { margin: 0 0 12px; max-width: 68ch; } .gris { color: var(--gris); } .petit { font-size: 16px; }
+svg { display: block; width: 100%; height: auto; }
+button { font: inherit; color: inherit; cursor: pointer; }
+.plein { padding: 12px 28px; border: 1px solid var(--texte); background: var(--texte); color: #fff; font-weight: 600; } .plein:hover { background: #444; border-color: #444; }
+.lien { padding: 6px 0; border: 0; background: none; color: var(--gris); text-decoration: underline; text-underline-offset: 3px; } .lien:hover { color: var(--texte); }
+
+/* Accueil : les 18 figures, sans leur nom */
+.accueil h1 { margin-bottom: 18px; } .accueil .plein { margin: 14px 0 8px; }
+.figures { display: grid; grid-template-columns: repeat(9, 1fr); gap: clamp(10px, 2vw, 22px); margin: 0 0 clamp(28px, 5vw, 46px); }
+
+/* Questions */
+.avance { display: flex; justify-content: space-between; gap: 16px; color: var(--gris); font-size: 16px; } .barre { height: 3px; margin: 8px 0 clamp(24px, 5vw, 44px); background: var(--trait); } .barre span { display: block; height: 100%; background: var(--texte); }
+.question h1 { font-size: clamp(23px, 3.4vw, 31px); line-height: 1.3; margin: 0 0 24px; max-width: 30em; text-wrap: pretty; } .question h1:focus { outline: 0; }
+.question .carre { width: 170px; margin: 0 0 22px; }
+.choix { display: grid; gap: 10px; margin: 0 0 20px; }
+.choix button { padding: 14px 18px; border: 1px solid #b5b5b5; background: #fff; text-align: left; line-height: 1.4; } .choix button:hover { border-color: var(--texte); background: #f6f6f6; }
+.choix button[aria-pressed=true] { border-color: var(--texte); box-shadow: inset 0 0 0 1px var(--texte); }
+
+/* Résultat */
+.portrait { display: grid; grid-template-columns: minmax(130px, 230px) 1fr; gap: clamp(20px, 4vw, 48px); align-items: start; margin-top: 8px; }
+.portrait h1 { margin: 2px 0 4px; } .portrait .commun { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--trait); } .portrait h1:focus { outline: 0; }
+.axe { display: grid; grid-template-columns: 150px 175px 1fr 175px; gap: 0 16px; align-items: center; padding: 11px 0; border-bottom: 1px solid var(--trait); } .axe .nom { color: var(--gris); font-size: 16px; }
+.axe .g { text-align: right; } .axe b { font-weight: 600; } .axe span { line-height: 1.3; }
+.piste { position: relative; height: 18px; } .piste::before { content: ""; position: absolute; left: 0; right: 0; top: 8px; height: 2px; background: #c9c9c9; } .piste::after { content: ""; position: absolute; left: 50%; top: 4px; width: 1px; height: 10px; background: #8c8c8c; }
+.piste i { position: absolute; z-index: 1; top: 2px; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; background: var(--texte); }
+.deux { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: 28px 44px; } .deux h3 { margin-bottom: 8px; } .deux p { margin-bottom: 9px; } .deux strong { font-weight: 600; }
+.methode { margin: 0; padding: 0; list-style: none; counter-reset: n; } .methode li { counter-increment: n; position: relative; padding: 0 0 20px 46px; } .methode li::before { content: counter(n); position: absolute; left: 0; top: -5px; font-size: 30px; line-height: 1.2; font-weight: 300; } .methode p { margin: 4px 0 0; }
+.voisin { display: grid; grid-template-columns: 78px 1fr; gap: 18px; align-items: center; } .voisin h3 { margin: 0; } .voisin p { margin: 2px 0 0; }
+.recul { margin-top: 56px; padding: 22px 26px 12px; background: #f5f5f5; } .recul h2 { margin: 0 0 10px; font-size: 20px; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 26px; margin: 34px 0 0; }
+details { margin-top: 34px; border-top: 1px solid var(--trait); padding-top: 16px; } summary { width: max-content; max-width: 100%; font-weight: 600; cursor: pointer; }
+.galerie { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 32px 44px; margin-top: 24px; } .galerie article { display: grid; grid-template-columns: 84px 1fr; gap: 18px; } .galerie p { margin: 6px 0 0; font-size: 16px; }
+
+/* Page des recherches */
+.recherches h1 { margin-bottom: 18px; } .recherches h3 { margin: 26px 0 6px; } .recherches ul { padding-left: 20px; max-width: 72ch; } .recherches li { margin-bottom: 8px; }
+.defile { overflow-x: auto; margin: 0 0 14px; } table { border-collapse: collapse; width: 100%; min-width: 680px; font-size: 16px; line-height: 1.45; } th, td { padding: 10px 16px 10px 0; border-bottom: 1px solid var(--trait); text-align: left; vertical-align: top; } th { font-weight: 600; } thead th { border-color: var(--texte); }
+.fiche { display: grid; grid-template-columns: 84px 1fr 285px; gap: 8px 22px; padding: 20px 0; border-bottom: 1px solid var(--trait); } .fiche p { margin: 5px 0 0; font-size: 16px; } .mini { font-size: 13px; line-height: 1.25; color: var(--gris); } .mini div { display: grid; grid-template-columns: 1fr 64px 1fr; gap: 8px; align-items: center; margin-bottom: 3px; } .mini div > :first-child { text-align: right; } .mini b { color: var(--texte); font-weight: 600; } .mini .piste { height: 12px; } .mini .piste::before { top: 5px; } .mini .piste::after { top: 2px; height: 8px; } .mini .piste i { top: 1px; width: 10px; height: 10px; margin-left: -5px; }
+
+@media (max-width: 640px) {
+  body { font-size: 17px; } h2 { margin-top: 44px; font-size: 23px; } .figures { grid-template-columns: repeat(6, 1fr); }
+  .portrait { grid-template-columns: 1fr; } .portrait > svg { width: 150px; }
+  .axe { grid-template-columns: 1fr 1fr; gap: 6px 16px; } .axe .nom { grid-column: 1 / -1; } .axe .g { text-align: left; } .axe .d { text-align: right; order: 1; } .axe .piste { grid-column: 1 / -1; order: 2; }
+  .fiche { grid-template-columns: 64px 1fr; } .fiche .mini { grid-column: 1 / -1; max-width: 340px; } .recul { padding: 18px 18px 8px; }
+}
+/* À imprimer pour le garder dans son cahier : une page */
+@media print {
+  @page { size: A4; margin: 10mm 14mm; } body { font-size: 9.8pt; line-height: 1.3; } main { max-width: none; padding: 0; } header, .actions, details, .ecran { display: none !important; }
+  h1 { font-size: 22pt; } h2 { font-size: 12.5pt; margin: 11pt 0 5pt; } h3 { font-size: 10.5pt; } p { max-width: none; margin-bottom: 3pt; } .petit { font-size: 9pt; }
+  .portrait { grid-template-columns: 34mm 1fr; gap: 8mm; } .portrait .commun { margin-top: 5pt; padding-top: 5pt; } .axe { padding: 1.5pt 0; grid-template-columns: 34mm 42mm 1fr 42mm; } .axe .nom { grid-column: auto; font-size: 9pt; } .axe .g { text-align: right; } .axe .d { text-align: left; order: 0; } .axe .piste { grid-column: auto; order: 0; }
+  .deux { grid-template-columns: 1fr 1fr; gap: 6pt 9mm; } .deux p { margin-bottom: 3pt; } .methode li { padding: 0 0 5pt 9mm; } .methode li::before { font-size: 16pt; } .methode p { margin-top: 1pt; } .voisin { grid-template-columns: 15mm 1fr; }
+  .recul { margin-top: 10pt; padding: 7pt 9pt 4pt; border: 1px solid #bbb; background: none; } .recul h2 { font-size: 11pt; margin-bottom: 3pt; } .piste i, .piste::before { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .deux > div, .methode li, .axe, .recul { break-inside: avoid; }
+}
