@@ -10,8 +10,8 @@ header { border-bottom: 1px solid var(--trait); }
 .nom { display: flex; align-items: center; gap: 14px; } .nom img { display: block; width: 65px; height: 84px; }
 h1 { font-size: 28px; font-weight: 600; line-height: 1.15; margin: 0; } header p { margin: 0; color: var(--gris); font-size: 16px; line-height: 1.4; }
 /* Lien vers l'exerciseur : encadré, à droite du bandeau */
-.exerciseur { padding: 7px 22px 9px; border: 1px solid #b5b5b5; color: var(--gris); font-size: 16px; line-height: 1.3; text-align: center; text-decoration: none; } .exerciseur:hover { border-color: var(--texte); }
-.exerciseur strong { display: block; color: var(--texte); font-size: 21px; font-weight: 600; }
+.exerciseur { padding: 6px 22px 9px; border: 1px solid #b5b5b5; color: var(--gris); font-size: 14px; line-height: 1.3; text-align: center; text-decoration: none; } .exerciseur:hover { border-color: var(--texte); }
+.exerciseur strong { display: block; color: var(--texte); font-size: 24px; font-weight: 600; line-height: 1.2; }
 /* Onglets : les thèmes, toujours sur une seule ligne et répartis sur la largeur ; sur petit écran, la ligne défile */
 #themes { position: relative; display: flex; overflow-x: auto; scrollbar-width: none; } #themes::-webkit-scrollbar { display: none; }
 #themes a { flex: 1 0 auto; padding: 10px 12px; font-size: clamp(17px, .6vw + 10px, 21px); color: var(--gris); text-align: center; text-decoration: none; white-space: nowrap; }
@@ -57,9 +57,9 @@ li a { text-decoration: none; } li a:hover { text-decoration: underline; }
 @media (max-width: 1330px) { #themes a { padding-left: 6px; padding-right: 6px; } }
 @media (max-width: 600px) {
   /* Le portrait à gauche ; à sa droite, le titre puis le nom dessous */
-  .titre { gap: 10px 8px; padding-top: 14px; padding-bottom: 8px; } .nom { gap: 12px; } .nom img { width: 50px; height: 65px; }
-  .exerciseur { padding: 5px 9px 6px; font-size: 14px; } .exerciseur strong { font-size: 16px; }
-  h1 { font-size: 25px; } header p { font-size: 15px; }
+  .titre { gap: 10px 6px; padding-top: 14px; padding-bottom: 8px; } .nom { gap: 10px; } .nom img { width: 50px; height: 65px; }
+  .exerciseur { padding: 4px 7px 6px; font-size: 12px; } .exerciseur strong { font-size: 16px; }
+  h1 { font-size: 23px; } header p { font-size: 15px; }
   #themes { padding-left: 8px; padding-right: 8px; } #themes a { padding-left: 12px; padding-right: 12px; } #classes { gap: 8px; } #classes a { flex: 1; min-width: 0; padding: 7px 0; }
   .doc { padding-left: 0; } .corr { margin-right: 0; } li { gap: 10px; }
 }
