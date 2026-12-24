@@ -9,6 +9,7 @@ header { border-bottom: 1px solid var(--trait); }
 .titre { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 24px; padding-top: 18px; padding-bottom: 10px; }
 .nom { display: flex; align-items: center; gap: 14px; } .nom img { display: block; width: 65px; height: 84px; }
 h1 { font-size: 28px; font-weight: 600; line-height: 1.15; margin: 0; } header p { margin: 0; color: var(--gris); font-size: 16px; line-height: 1.4; }
+header p a { color: var(--texte); text-decoration: underline 1px #b5b5b5; text-underline-offset: 4px; } header p a:hover { text-decoration-color: var(--texte); }
 /* Onglets : les thèmes, toujours sur une seule ligne et répartis sur la largeur ; sur petit écran, la ligne défile */
 #themes { position: relative; display: flex; overflow-x: auto; scrollbar-width: none; } #themes::-webkit-scrollbar { display: none; }
 #themes a { flex: 1 0 auto; padding: 10px 12px; font-size: clamp(17px, .6vw + 10px, 21px); color: var(--gris); text-align: center; text-decoration: none; white-space: nowrap; }
