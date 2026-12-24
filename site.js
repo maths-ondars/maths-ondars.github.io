@@ -104,4 +104,18 @@
   }
   navT.addEventListener('scroll', bord); addEventListener('resize', bord);
   addEventListener('hashchange', montrer); montrer();
+  // Compteur de vues : juste un nombre, en bas à droite (service gratuit Abacus, jasoncameron.dev). Une visite compte une seule fois,
+  // même en revenant d'un PDF ; l'aperçu sur l'ordinateur ne compte pas. Si le service ne répond pas, rien ne s'affiche.
+  function vues() {
+    var n = document.getElementById('vues'), compter = location.hostname === 'maths-ondars.github.io';
+    try { if (sessionStorage.getItem('vu')) compter = false; } catch (e) {}
+    fetch('https://abacus.jasoncameron.dev/' + (compter ? 'hit' : 'get') + '/atelier-k7m2x9qd/vues', { referrerPolicy: 'no-referrer' })
+      .then(function (r) { return r.ok ? r.json() : {}; })
+      .then(function (d) {
+        if (!(d.value > 0)) return;
+        n.textContent = d.value.toLocaleString('fr-FR');
+        try { if (compter) sessionStorage.setItem('vu', '1'); } catch (e) {}
+      }).catch(function () {});
+  }
+  if (window.fetch) vues();
 })();
