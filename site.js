@@ -104,18 +104,23 @@
   }
   navT.addEventListener('scroll', bord); addEventListener('resize', bord);
   addEventListener('hashchange', montrer); montrer();
-  // Compteur de vues : juste un nombre, en bas à droite (service gratuit Abacus, jasoncameron.dev). Une visite compte une seule fois,
-  // même en revenant d'un PDF ; l'aperçu sur l'ordinateur ne compte pas. Si le service ne répond pas, rien ne s'affiche.
-  function vues() {
-    var n = document.getElementById('vues'), compter = location.hostname === 'maths-ondars.github.io';
-    try { if (sessionStorage.getItem('vu')) compter = false; } catch (e) {}
-    fetch('https://abacus.jasoncameron.dev/' + (compter ? 'hit' : 'get') + '/atelier-k7m2x9qd/vues', { referrerPolicy: 'no-referrer' })
-      .then(function (r) { return r.ok ? r.json() : {}; })
-      .then(function (d) {
-        if (!(d.value > 0)) return;
-        n.textContent = d.value.toLocaleString('fr-FR');
-        try { if (compter) sessionStorage.setItem('vu', '1'); } catch (e) {}
-      }).catch(function () {});
+  // Compteurs : juste deux nombres, en bas à droite, les vues puis les téléchargements (service gratuit Abacus, jasoncameron.dev).
+  // Par visite, la page compte une seule fois et chaque document une seule fois ; l'aperçu sur l'ordinateur ne compte pas.
+  // Si le service ne répond pas, rien ne s'affiche.
+  var EN_LIGNE = location.hostname === 'maths-ondars.github.io';
+  function premiereFois(k) { try { if (sessionStorage.getItem(k)) return false; sessionStorage.setItem(k, '1'); } catch (e) {} return true; }
+  function nombre(cle, compter) { // keepalive : le comptage aboutit même si le document s'ouvre à la place de la page
+    fetch('https://abacus.jasoncameron.dev/' + (compter && EN_LIGNE ? 'hit' : 'get') + '/atelier-k7m2x9qd/' + cle, { referrerPolicy: 'no-referrer', keepalive: true })
+      .then(function (r) { return r.ok ? r.json() : r.status === 404 ? { value: 0 } : {}; }) // 404 : rien de compté pour l'instant
+      .then(function (d) { if (d.value >= 0) document.getElementById(cle).textContent = d.value.toLocaleString('fr-FR'); }).catch(function () {});
   }
-  if (window.fetch) vues();
+  function ouvert(e) {
+    var a = e.target.closest('a'), h = a && a.getAttribute('href');
+    if (e.button < 2 && /^pdf\//.test(h) && premiereFois(h)) nombre('telechargements', true);
+  }
+  if (window.fetch) {
+    nombre('vues', premiereFois('vu')); nombre('telechargements');
+    liste.addEventListener('click', ouvert); liste.addEventListener('auxclick', ouvert); // auxclick : clic de la molette
+    addEventListener('pageshow', function (e) { if (e.persisted) { nombre('vues'); nombre('telechargements'); } }); // retour depuis un document
+  }
 })();

@@ -53,8 +53,8 @@ li a { text-decoration: none; } li a:hover { text-decoration: underline; }
 .image.grande { position: fixed; inset: 0; z-index: 9; height: 100%; aspect-ratio: auto; border: 0; background: rgba(0, 0, 0, .9); cursor: zoom-out; } .image.absente { display: none; }
 .medias summary { width: max-content; color: #c00d1e; font-weight: 300; cursor: pointer; list-style: none; } .medias summary::-webkit-details-marker { display: none; }
 .medias summary::before { content: ""; display: inline-block; margin-right: 7px; border: 5px solid transparent; border-left: 8px solid; border-right: 0; } .medias [open] summary::before { transform: rotate(90deg); }
-/* Compteur de vues : dans le coin en bas à droite de la page, sans rien recouvrir */
-body { position: relative; min-height: 100vh; min-height: 100svh; } #vues { position: absolute; right: 12px; bottom: 8px; color: #8c8c8c; font-size: 12px; line-height: 1; }
+/* Compteurs (vues, puis téléchargements) : dans le coin en bas à droite de la page, sans rien recouvrir */
+body { position: relative; min-height: 100vh; min-height: 100svh; } #compteurs { position: absolute; right: 12px; bottom: 7px; color: #8c8c8c; font-size: 12px; line-height: 1.35; text-align: right; }
 @media (max-width: 1480px) { #themes a { padding-left: 8px; padding-right: 8px; } }
 @media (max-width: 1330px) { #themes a { padding-left: 6px; padding-right: 6px; } }
 @media (max-width: 600px) {
