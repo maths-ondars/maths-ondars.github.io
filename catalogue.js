@@ -1388,11 +1388,27 @@ window.CATALOGUE = [
   "le": "2026-12-23"
  },
  {
+  "id": "voirkobipyaire",
+  "niv": "tous",
+  "type": "voir",
+  "titre": "Qu’est-ce qu’une aire sous la courbe ? · vidéo de KobiPy",
+  "lien": "https://www.youtube.com/watch?v=E0Ryo199-Gs",
+  "le": "2026-12-24"
+ },
+ {
   "id": "voirkobipy",
   "niv": "tous",
   "type": "voir",
   "titre": "En quoi l’intégrale de Lebesgue est-elle supérieure à celle de Riemann ? · vidéo de KobiPy",
   "lien": "https://www.youtube.com/watch?v=Oigh-j52CqE",
+  "le": "2026-12-24"
+ },
+ {
+  "id": "voirkobipyconv",
+  "niv": "tous",
+  "type": "voir",
+  "titre": "Comprendre les convergences simple et uniforme · vidéo de KobiPy",
+  "lien": "https://www.youtube.com/watch?v=K-JRFkrq7CA",
   "le": "2026-12-24"
  },
  {
