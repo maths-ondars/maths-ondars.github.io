@@ -59,7 +59,8 @@
     mettre(s, el('h2', 'Tes tendances aujourd’hui'));
     QM.AXES.forEach(function (a, k) {
       var l = el('div', '', 'axe'), i = el('i'), pi = el('div', '', 'piste'), v = Math.max(-1, Math.min(1, z[k] / 2.2));
-      i.style.left = 50 + 50 * v + '%'; pi.appendChild(i);
+      var pl = el('span', '', 'rempli'); pl.style.left = 50 + 50 * Math.min(0, v) + '%'; pl.style.width = 50 * Math.abs(v) + '%';
+      i.style.left = 50 + 50 * v + '%'; mettre(pi, pl, i);
       var g = el('span', '', 'g'), d = el('span', '', 'd'); g.appendChild(el(z[k] <= -.6 ? 'b' : 'span', a.g)); d.appendChild(el(z[k] >= .6 ? 'b' : 'span', a.d));
       pi.setAttribute('role', 'img'); pi.setAttribute('aria-label', Math.abs(z[k]) < .6 ? 'entre les deux' : (Math.abs(z[k]) < 1.5 ? 'plutôt ' : 'nettement ') + (z[k] < 0 ? a.g : a.d));
       mettre(s, mettre(l, el('span', a.nom, 'nom'), g, pi, d));
