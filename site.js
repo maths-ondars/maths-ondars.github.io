@@ -3,21 +3,25 @@
   // Onglets : les thèmes ; sous-onglets : les classes. « prevu » : thème affiché même sans document (« À venir »).
   // 4e élément facultatif : les seules classes du thème (une seule classe : pas de sous-onglets).
   // « Cycle 3 » : géométrie originale, énigmes, cahiers de vacances ; les feuilles de calcul de 6e vont dans « Calcul ».
-  var THEMES = [['lecons', 'Leçons', true], ['calcul', 'Calcul', true], ['litteral', 'Calcul littéral', true], ['proportionnalite', 'Proportionnalité et fonctions', true], ['reperage', 'Repérage', true],
-    ['cycle3', 'Cycle 3', true, ['6e']], ['revisions', 'Révisions', true, ['6e', '5e', '4e', '3e', '2de', '1re']], ['brevet', 'Brevet', true, ['3e']], ['bac', 'Bac', true, [['tle', 'Terminale']]], ['particuliers', 'Cours particuliers', true], ['superieur', 'Études supérieures', true, ['sup']], ['exercices', 'Exercices'], ['auto', 'Automatismes du brevet'], ['eval', 'Évaluations passées'], ['autre', 'Autres documents'],
+  var THEMES = [['lecons', 'Leçons', true], ['exercices', 'Exercices', true],
+    ['cycle3', 'Cycle 3', true, ['6e']], ['revisions', 'Révisions', true, ['6e', '5e', '4e', '3e', '2de', '1re']], ['brevet', 'Brevet', true, ['3e']], ['bac', 'Bac', true, [['tle', 'Terminale']]], ['particuliers', 'Cours particuliers', true], ['superieur', 'Études supérieures', true, ['sup']], ['auto', 'Automatismes du brevet'], ['eval', 'Évaluations passées'], ['autre', 'Autres documents'],
     ['voir', 'À voir', true, [['tous', 'Vidéos et sites'], ['medias', 'Erreurs dans les médias']]]]; // « À voir » : liens vers d'autres sites (champ « lien » du catalogue), pour toutes les classes ; « medias » : voir medias.js
   // Types du catalogue réunis dans un même onglet ; les anciens liens (#vacances-6e, #fiche-3e, #fonctions-4e) y mènent aussi
-  var REUNIS = { vacances: 'revisions', fiche: 'revisions', fonctions: 'proportionnalite' };
-  function theme(t) { return REUNIS[t] || t; }
+  var REUNIS = { vacances: 'revisions', fiche: 'revisions', fonctions: 'proportionnalite', exercices: 'divers' };
+  // Chapitres : sous-onglets d'« Exercices », sous les classes ; leurs liens restent #calcul-5e, #litteral-4e…
+  // Le dernier (documents de type « exercices ») ne s'affiche que s'il contient quelque chose
+  var CHAPITRES = [['calcul', 'Calcul'], ['litteral', 'Calcul littéral'], ['proportionnalite', 'Proportionnalité et fonctions'], ['reperage', 'Repérage'], ['divers', 'Autres exercices']];
+  function chapitre(t) { t = REUNIS[t] || t; return CHAPITRES.filter(function (c) { return c[0] === t; })[0]; }
+  function theme(t) { return chapitre(t) ? 'exercices' : REUNIS[t] || t; }
   var CLASSES = [['6e', '6e'], ['5e', '5e'], ['4e', '4e'], ['3e', '3e']];
   var CORR = / – corrigé$/;
   // Corrigés visibles mais non cliquables (grisés) tant que CORRIGES_OUVERTS vaut false ; mettre true pour les rouvrir
   var CORRIGES_OUVERTS = false, FICHIER_CORRIGE = /-corrige\.pdf$/;
-  var navT = document.getElementById('themes'), navC = document.getElementById('classes'), liste = document.getElementById('liste');
+  var navT = document.getElementById('themes'), navC = document.getElementById('classes'), navH = document.getElementById('chapitres'), liste = document.getElementById('liste');
   function el(t, txt) { var e = document.createElement(t); if (txt) e.textContent = txt; return e; }
   function lien(href, txt) { var a = el('a', txt); a.href = href; return a; }
   function pdf(d) { return 'pdf/' + encodeURIComponent(d.fichier); }
-  function docs(th, c) { return TOUT.filter(function (d) { return theme(d.type) === th && (!c || d.niv === c); }); }
+  function docs(th, c, ch) { return TOUT.filter(function (d) { return theme(d.type) === th && (!c || d.niv === c) && (!ch || chapitre(d.type) === ch); }); }
   // Animation en boucle devant le titre (champ « gif » du catalogue)
   function anim(n) { var i = el('img'); i.src = 'gif/' + n + '.gif'; i.alt = ''; i.width = i.height = 96; i.loading = 'lazy'; return i; }
   // Une ligne par feuille ; son corrigé (même titre suivi de « – corrigé ») est mis sur la même ligne
@@ -88,15 +92,21 @@
     var h = location.hash.slice(1).split('-'), vus = THEMES.filter(function (t) { return t[2] || docs(t[0]).length; });
     var th = vus.filter(function (t) { return t[0] === theme(h[0]); })[0] || vus[0];
     var cls = th[3] ? th[3].map(function (c) { return typeof c === 'string' ? [c, c] : c; }) : CLASSES;
-    var avec = cls.filter(function (c) { return docs(th[0], c[0]).length; });
+    // Chapitre demandé dans l'adresse ; « #exercices-5e » mène au premier chapitre qui a des documents pour la classe
+    var ch = h[0] === 'exercices' ? null : chapitre(h[0]);
+    var avec = cls.filter(function (c) { return docs(th[0], c[0], ch).length; });
     var cl = cls.filter(function (c) { return c[0] === h[1]; })[0] || avec[0] || cls[0];
-    navT.textContent = navC.textContent = liste.textContent = '';
-    navC.style.display = cls.length < 2 ? 'none' : '';
+    var chs = th[0] !== 'exercices' ? [] : CHAPITRES.filter(function (c) { return c[0] !== 'divers' || docs('exercices', '', c).length; });
+    if (chs.length && chs.indexOf(ch) < 0) ch = chs.filter(function (c) { return docs('exercices', cl[0], c).length; })[0] || chs[0];
+    navT.textContent = navC.textContent = navH.textContent = liste.textContent = '';
+    navC.style.display = cls.length < 2 ? 'none' : ''; navH.style.display = chs.length ? '' : 'none';
     // Changer de thème garde la classe choisie, si ce thème a des documents pour elle
     vus.forEach(function (t) { var a = lien('#' + t[0] + (cls.length > 1 && docs(t[0], cl[0]).length ? '-' + cl[0] : ''), t[1]); if (t === th) a.setAttribute('aria-current', 'page'); navT.appendChild(a); });
-    cls.forEach(function (c) { var a = lien('#' + th[0] + '-' + c[0], c[1]); if (!docs(th[0], c[0]).length && c[0] !== 'medias') a.className = 'vide'; if (c === cl) a.setAttribute('aria-current', 'page'); navC.appendChild(a); });
+    // Changer de classe garde le chapitre choisi, si cette classe y a des documents
+    cls.forEach(function (c) { var a = lien('#' + (ch && docs(th[0], c[0], ch).length ? ch[0] : th[0]) + '-' + c[0], c[1]); if (!docs(th[0], c[0]).length && c[0] !== 'medias') a.className = 'vide'; if (c === cl) a.setAttribute('aria-current', 'page'); navC.appendChild(a); });
     navC.setAttribute('aria-label', th[0] === 'voir' ? 'Rubrique' : 'Classe');
-    var tous = docs(th[0], cl[0]), cadres = tous.filter(function (d) { return d.iframe; }), L = tous.filter(function (d) { return !d.iframe; });
+    chs.forEach(function (c) { var a = lien('#' + c[0] + '-' + cl[0], c[1]); if (!docs('exercices', cl[0], c).length) a.className = 'vide'; if (c === ch) a.setAttribute('aria-current', 'page'); navH.appendChild(a); });
+    var tous = docs(th[0], cl[0], ch), cadres = tous.filter(function (d) { return d.iframe; }), L = tous.filter(function (d) { return !d.iframe; });
     var seuls = L.filter(function (d) { return !CORR.test(d.titre) || !L.some(function (x) { return x.titre === d.titre.replace(CORR, ''); }); });
     if (seuls.length) { var u = el('ul'); seuls.forEach(function (d) { u.appendChild(ligne(d, L)); }); liste.appendChild(u); }
     else if (cl[0] === 'medias') liste.appendChild(medias());

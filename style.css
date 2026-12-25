@@ -16,7 +16,7 @@ h1 { font-size: 28px; font-weight: 600; line-height: 1.15; margin: 0; } header p
 #themes { position: relative; display: flex; overflow-x: auto; scrollbar-width: none; } #themes::-webkit-scrollbar { display: none; }
 #themes a { flex: 1 0 auto; padding: 10px 12px; font-size: clamp(17px, .6vw + 10px, 21px); color: var(--gris); text-align: center; text-decoration: none; white-space: nowrap; }
 #themes a:hover { color: var(--texte); } #themes a:focus-visible { outline-offset: -3px; }
-#themes a[aria-current] { box-shadow: inset 0 -2px var(--texte); color: var(--texte); font-weight: 600; }
+#themes a[aria-current] { background: linear-gradient(var(--texte), var(--texte)) bottom / 100% 2px no-repeat; color: var(--texte); font-weight: 600; }
 #themes.suite { -webkit-mask-image: linear-gradient(to left, transparent, #000 44px); mask-image: linear-gradient(to left, transparent, #000 44px); }
 main { padding-top: 24px; padding-bottom: 60px; }
 /* Sous-onglets : les classes */
@@ -24,6 +24,10 @@ main { padding-top: 24px; padding-bottom: 60px; }
 #classes a { min-width: 60px; padding: 5px 16px; border: 1px solid #b5b5b5; color: inherit; text-align: center; text-decoration: none; }
 #classes a.vide { border-color: var(--trait); color: #666; }
 #classes a:hover { border-color: var(--texte); } #classes a[aria-current] { background: #333; border-color: #333; color: #fff; font-weight: 600; }
+/* Chapitres d'« Exercices », sous les classes : texte souligné, pour ne pas les confondre avec les classes */
+#chapitres { display: flex; flex-wrap: wrap; gap: 2px 26px; margin: 0 0 14px; }
+#chapitres a { padding: 5px 0; border-bottom: 2px solid transparent; color: var(--gris); text-decoration: none; } #chapitres a.vide { color: #8c8c8c; }
+#chapitres a:hover { color: var(--texte); } #chapitres a[aria-current] { border-color: var(--texte); color: var(--texte); font-weight: 600; }
 /* Liste : le document à gauche, son corrigé à droite */
 /* Autant de colonnes que l'écran en permet */
 ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 540px), 1fr)); column-gap: 40px; list-style: none; margin: 0; padding: 0; }
@@ -58,8 +62,7 @@ body { position: relative; min-height: 100vh; min-height: 100svh; } #compteurs {
 /* Pied de page : zone de don */
 footer:not([hidden]) { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin-top: 48px; color: var(--gris); font-size: 15px; }
 .don { padding: 2px 12px; border: 1px solid #b5b5b5; text-decoration: none; white-space: nowrap; } .don:hover { border-color: var(--texte); color: var(--texte); }
-@media (max-width: 1480px) { #themes a { padding-left: 8px; padding-right: 8px; } }
-@media (max-width: 1330px) { #themes a { padding-left: 6px; padding-right: 6px; } }
+@media (max-width: 930px) { #themes a { padding-left: 6px; padding-right: 6px; } }
 @media (max-width: 600px) {
   /* Le portrait à gauche ; à sa droite, le titre puis le nom dessous */
   .titre { gap: 10px 6px; padding-top: 14px; padding-bottom: 8px; } .nom { gap: 10px; } .nom img { width: 50px; height: 65px; }
