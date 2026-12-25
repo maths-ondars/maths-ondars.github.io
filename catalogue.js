@@ -1340,6 +1340,70 @@ window.CATALOGUE = [
   "le": "2026-12-22"
  },
  {
+  "id": "vac2livae",
+  "niv": "2de",
+  "type": "vacances",
+  "titre": "Livret de fin d’année · de la 2de à la 1re",
+  "fichier": "2de-vacances-livret-de-fin-d-annee.pdf",
+  "le": "2026-12-25"
+ },
+ {
+  "id": "vac2livac",
+  "niv": "2de",
+  "type": "vacances",
+  "titre": "Livret de fin d’année · de la 2de à la 1re – corrigé",
+  "fichier": "2de-vacances-livret-de-fin-d-annee-corrige.pdf",
+  "le": "2026-12-25"
+ },
+ {
+  "id": "vac2livbe",
+  "niv": "2de",
+  "type": "vacances",
+  "titre": "Livret élite · de la 2de à la 1re",
+  "fichier": "2de-vacances-livret-elite.pdf",
+  "le": "2026-12-25"
+ },
+ {
+  "id": "vac2livbc",
+  "niv": "2de",
+  "type": "vacances",
+  "titre": "Livret élite · de la 2de à la 1re – corrigé",
+  "fichier": "2de-vacances-livret-elite-corrige.pdf",
+  "le": "2026-12-25"
+ },
+ {
+  "id": "vac1livae",
+  "niv": "1re",
+  "type": "vacances",
+  "titre": "Livret de fin d’année · de la 1re à la Tle",
+  "fichier": "1re-vacances-livret-de-fin-d-annee.pdf",
+  "le": "2026-12-25"
+ },
+ {
+  "id": "vac1livac",
+  "niv": "1re",
+  "type": "vacances",
+  "titre": "Livret de fin d’année · de la 1re à la Tle – corrigé",
+  "fichier": "1re-vacances-livret-de-fin-d-annee-corrige.pdf",
+  "le": "2026-12-25"
+ },
+ {
+  "id": "vac1livbe",
+  "niv": "1re",
+  "type": "vacances",
+  "titre": "Livret élite · de la 1re à la Tle",
+  "fichier": "1re-vacances-livret-elite.pdf",
+  "le": "2026-12-25"
+ },
+ {
+  "id": "vac1livbc",
+  "niv": "1re",
+  "type": "vacances",
+  "titre": "Livret élite · de la 1re à la Tle – corrigé",
+  "fichier": "1re-vacances-livret-elite-corrige.pdf",
+  "le": "2026-12-25"
+ },
+ {
   "id": "voirquelmath",
   "niv": "tous",
   "type": "voir",
