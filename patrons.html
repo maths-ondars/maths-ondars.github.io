@@ -19,7 +19,7 @@ button, #menu { min-height: 38px; padding: 5px 14px; border: 1px solid #b5b5b5; 
 #scene { position: relative; flex: 1; min-height: 0; margin: 6px 0; overflow: hidden; } #vue { position: absolute; inset: 0; }
 /* Avant de lancer GeoGebra : un GIF en boucle par solide ; un clic ouvre ce solide */
 #attente { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 6px; padding: 0 16px; background: #fff; } #attente[hidden] { display: none; }
-#images { flex: 1; min-height: 0; display: grid; grid-template: repeat(2, minmax(0, 1fr)) / repeat(4, minmax(0, 1fr)); gap: 8px; }
+#images { flex: 1; min-height: 0; display: grid; grid-template: repeat(2, minmax(0, 1fr)) / repeat(5, minmax(0, 1fr)); gap: 8px; }
 #images button { min-width: 0; min-height: 0; padding: 4px; border-color: transparent; } #images button:hover { border-color: #b5b5b5; } #images img { display: block; width: 100%; height: 100%; object-fit: contain; }
 #message { margin: 0; text-align: center; }
 #pliage { display: flex; align-items: center; gap: 14px; padding: 4px 16px; } #pliage input { flex: 1; min-width: 0; height: 30px; margin: 0; accent-color: #333; cursor: pointer; }
@@ -28,7 +28,7 @@ button, #menu { min-height: 38px; padding: 5px 14px; border: 1px solid #b5b5b5; 
 @media (max-width: 760px) {
   #choix { display: none; } #menu { display: block; margin: 10px 10px 0; font-size: 17px; }
   #info, #pliage, #boutons, #aide { padding-left: 10px; padding-right: 10px; } #info { font-size: 15px; }
-  #attente { padding: 0 6px; } #images { grid-template: repeat(4, minmax(0, 1fr)) / repeat(2, minmax(0, 1fr)); gap: 2px; } #images button { padding: 1px; } #message { font-size: 15px; }
+  #attente { padding: 0 6px; } #images { grid-template: repeat(5, minmax(0, 1fr)) / repeat(2, minmax(0, 1fr)); gap: 2px; } #images button { padding: 1px; } #message { font-size: 15px; }
   #boutons button { flex: 1; padding: 5px 8px; font-size: 16px; } #plier { flex-basis: 100% !important; }
 }
 </style>
@@ -44,7 +44,7 @@ button, #menu { min-height: 38px; padding: 5px 14px; border: 1px solid #b5b5b5; 
 <div id="boutons"><button type="button" id="plier">Plier</button><button type="button" id="dessus">Vue de dessus</button><button type="button" id="biais">Vue en perspective</button></div>
 <p id="aide">Faites tourner le solide en le faisant glisser, à la souris ou au doigt. Réalisé avec <a href="https://www.geogebra.org/" target="_blank" rel="noopener">GeoGebra</a>.</p>
 <noscript>Activez JavaScript pour manipuler les patrons.</noscript>
-<script src="patrons-donnees.js?v=20261225gif"></script>
+<script src="patrons-donnees.js?v=20261225prismes"></script>
 <script>
 (function () {
   var P = window.PATRONS, api = null, demande = false, choix = 0, valeur = 0, sens = 1, image = 0;
