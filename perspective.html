@@ -19,7 +19,7 @@ button, #menu { min-height: 38px; padding: 5px 14px; border: 1px solid #b5b5b5; 
 #scene { flex: 1; min-height: 0; margin: 8px 0; padding: 0 16px; overflow: hidden; } #figure { position: relative; margin: 0 auto; overflow: hidden; }
 #vue { position: absolute; inset: 0; } #gif div { position: absolute; overflow: hidden; } #gif img { position: absolute; display: block; max-width: none; } #gif[hidden] { display: none; }
 #avance { display: flex; align-items: center; gap: 14px; padding: 0 16px; } #avance input { flex: 1; min-width: 0; height: 30px; margin: 0; accent-color: #333; cursor: pointer; }
-#feuille { margin: 0; padding: 0 16px 14px; } #feuille a { color: inherit; } .cadre #feuille { display: none; }
+#feuille { display: flex; align-items: center; gap: 16px; margin: 0; padding: 0 16px 14px; } #feuille a { color: inherit; } #feuille .bouton { padding: 3px 12px; border: 1px solid #b5b5b5; font-size: 15px; text-decoration: none; } #feuille .bouton:hover { border-color: var(--texte); } .cadre #feuille { display: none; }
 #boutons { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 6px 16px 12px; } #lire { min-width: 100px; } #message { margin: 0; color: var(--gris); font-size: 15px; } [hidden] { display: none !important; } #avance.attend { visibility: hidden; }
 @media (max-width: 760px) {
   #choix { display: none; } #menu { display: block; margin: 10px 10px 0; font-size: 17px; }
@@ -29,6 +29,7 @@ button, #menu { min-height: 38px; padding: 5px 14px; border: 1px solid #b5b5b5; 
 </style>
 </head>
 <body>
+<script>if (window.self !== window.top) document.body.className = 'cadre'; // intégrée dans le site : ni en-tête, ni lien vers la feuille (il est sous le cadre)</script>
 <header><a href="./#lecons-5e">Mathématiques – Thomas Ondars</a></header>
 <div id="choix" role="group" aria-label="Solide"></div>
 <select id="menu" aria-label="Solide"></select>
@@ -39,7 +40,7 @@ button, #menu { min-height: 38px; padding: 5px 14px; border: 1px solid #b5b5b5; 
   <button type="button" id="avant" hidden aria-label="Étape précédente">◀ Précédente</button><button type="button" id="lire" hidden>Lire</button><button type="button" id="apres" hidden aria-label="Étape suivante">Suivante ▶</button>
   <p id="message" role="status"></p>
 </div>
-<p id="feuille"><a href="pdf/5e-exercices-perspective-cavaliere-cinq-dessins-a-completer.pdf" download>Télécharger les cinq dessins à compléter (feuille A4)</a></p>
+<p id="feuille"><a href="pdf/5e-exercices-perspective-cavaliere-cinq-dessins-a-completer.pdf" target="_blank" rel="noopener">Afficher la feuille A4 : cinq dessins à compléter</a> <a class="bouton" href="pdf/5e-exercices-perspective-cavaliere-cinq-dessins-a-completer.pdf" download aria-label="Télécharger la feuille A4">Télécharger</a></p>
 <noscript>Activez JavaScript pour voir les animations.</noscript>
 <script src="perspective-donnees.js?v=20261225hexagone"></script>
 <script>
@@ -47,7 +48,6 @@ button, #menu { min-height: 38px; padding: 5px 14px; border: 1px solid #b5b5b5; 
   var P = window.PERSPECTIVE, api = null, demande = false, choix = 0, t = 0, cible = 0, image = 0, large = null, numero = 0;
   function id(n) { return document.getElementById(n); }
   var scene = id('scene'), figure = id('figure'), curseur = id('curseur'), menu = id('menu'), gif = id('gif');
-  if (window.self !== window.top) document.body.className = 'cadre';
   function dire(s) { id('message').textContent = s; }
 
   // Le GIF (ramené à 1280 × 780) : montré en entier, ou coupé en deux morceaux sur un téléphone : [départ x, y, largeur, hauteur dans le GIF, haut dans la figure, agrandissement]

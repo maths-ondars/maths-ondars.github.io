@@ -467,7 +467,7 @@ window.CATALOGUE = [
   "titre": "Dessiner un solide en perspective cavalière, étape par étape",
   "iframe": "perspective.html",
   "quoi": "les animations",
-  "feuille": ["5e-exercices-perspective-cavaliere-cinq-dessins-a-completer.pdf", "Télécharger les cinq dessins à compléter (feuille A4)"],
+  "feuille": ["5e-exercices-perspective-cavaliere-cinq-dessins-a-completer.pdf", "Afficher la feuille A4 : cinq dessins à compléter"],
   "hauteur": 720,
   "le": "2026-12-25"
  },

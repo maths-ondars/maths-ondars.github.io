@@ -36,13 +36,13 @@
   }
   // Exerciseur en ligne ou page à manipuler (champ « iframe » du catalogue) : intégré sous la liste des feuilles.
   // Facultatifs : « quoi » (texte du lien, « l’exerciseur » par défaut), « hauteur » (en pixels, 575 par défaut)
-  // et « feuille » : [PDF à télécharger, texte du bouton], sous le cadre
+  // et « feuille » : [PDF, texte du lien], sous le cadre : un lien pour l'afficher, un bouton « Télécharger » à côté
   function cadre(d) {
     var s = el('section'), f = el('iframe'), p = el('p'), a = lien(d.iframe, 'Ouvrir ' + (d.quoi || 'l’exerciseur') + ' dans un nouvel onglet');
     if (d.hauteur) f.style.height = d.hauteur + 'px';
     s.className = 'exo'; s.id = d.id; s.appendChild(el('h2', d.titre));
     f.src = d.iframe; f.title = d.titre; f.loading = 'lazy'; f.setAttribute('scrolling', 'no'); s.appendChild(f);
-    if (d.feuille) { var q = el('p'), t = lien(pdf({ fichier: d.feuille[0] }), d.feuille[1]); t.className = 'feuille'; t.download = ''; q.appendChild(t); s.appendChild(q); }
+    if (d.feuille) { var q = el('p'), u = pdf({ fichier: d.feuille[0] }), t = lien(u, d.feuille[1]), g = lien(u, 'Télécharger'); g.setAttribute('aria-label', 'Télécharger la feuille A4'); t.target = '_blank'; t.rel = 'noopener'; g.className = 'corr'; g.download = ''; q.className = 'feuille'; q.appendChild(t); q.appendChild(g); s.appendChild(q); }
     a.target = '_blank'; a.rel = 'noopener'; p.appendChild(a); s.appendChild(p);
     return s;
   }
