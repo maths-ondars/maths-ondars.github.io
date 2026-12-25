@@ -13,7 +13,7 @@ html, body { height: 100%; } body { margin: 0; display: flex; flex-direction: co
 :focus-visible { outline: 2px solid var(--texte); outline-offset: 2px; }
 header { padding: 10px 16px; border-bottom: 1px solid var(--trait); } a { color: inherit; text-decoration: none; } a:active { text-decoration: underline; } .cadre header { display: none; }
 #choix { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 16px 0; } #menu { display: none; }
-button, #menu { min-height: 38px; padding: 5px 14px; border: 1px solid #b5b5b5; border-radius: 0; background: #fff; color: inherit; font: inherit; cursor: pointer; } button:hover { border-color: var(--texte); }
+button, #menu { min-height: 38px; padding: 5px 14px; border: 1px solid #b5b5b5; border-radius: 0; background: #fff; color: inherit; font: inherit; cursor: pointer; } button:hover { border-color: var(--texte); } button:disabled, button:disabled:hover { color: #999; border-color: #e2e2e2; cursor: default; }
 #choix button { font-size: 16px; } #choix button[aria-pressed=true] { background: #333; border-color: #333; color: #fff; }
 #info { margin: 0; padding: 8px 16px 0; color: var(--gris); font-size: 16px; }
 #scene { position: relative; flex: 1; min-height: 0; margin: 6px 0; overflow: hidden; } #vue { position: absolute; inset: 0; }
@@ -22,7 +22,7 @@ button, #menu { min-height: 38px; padding: 5px 14px; border: 1px solid #b5b5b5; 
 #images { flex: 1; min-height: 0; display: grid; grid-template: repeat(2, minmax(0, 1fr)) / repeat(5, minmax(0, 1fr)); gap: 8px; }
 #images button { min-width: 0; min-height: 0; padding: 4px; border-color: transparent; } #images button:hover { border-color: #b5b5b5; } #images img { display: block; width: 100%; height: 100%; object-fit: contain; }
 #message { margin: 0; text-align: center; }
-#pliage { display: flex; align-items: center; gap: 14px; padding: 4px 16px; } #pliage input { flex: 1; min-width: 0; height: 30px; margin: 0; accent-color: #333; cursor: pointer; }
+#pliage { display: flex; align-items: center; gap: 14px; padding: 4px 16px; } #pliage input { flex: 1; min-width: 0; height: 30px; margin: 0; accent-color: #333; cursor: pointer; } #pliage input:disabled { cursor: default; } #pliage:has(:disabled) { color: #999; }
 #boutons { display: flex; flex-wrap: wrap; gap: 8px; padding: 6px 16px; } #plier { min-width: 120px; }
 #aide { margin: 0; padding: 2px 16px 10px; color: var(--gris); font-size: 14px; }
 @media (max-width: 760px) {
@@ -47,7 +47,7 @@ button, #menu { min-height: 38px; padding: 5px 14px; border: 1px solid #b5b5b5; 
 <script src="patrons-donnees.js?v=20261225prismes"></script>
 <script>
 (function () {
-  var P = window.PATRONS, api = null, demande = false, choix = 0, valeur = 0, sens = 1, image = 0;
+  var P = window.PATRONS, api = null, demande = false, choix = -1, valeur = 0, sens = 1, image = 0;
   function id(n) { return document.getElementById(n); }
   var scene = id('scene'), curseur = id('curseur'), menu = id('menu');
   if (window.self !== window.top) document.body.className = 'cadre';
@@ -70,38 +70,41 @@ button, #menu { min-height: 38px; padding: 5px 14px; border: 1px solid #b5b5b5; 
   }
   // La figure est rechargée avec une échelle adaptée à la place disponible
   function dessiner() {
+    if (choix < 0) return;
     var s = P[choix], r = scene.getBoundingClientRect();
     api.setXML(s.xml.replace('ECHELLE', .92 * Math.min(r.width / s.l, r.height / s.h)).replace(/thickness="5"/g, 'thickness="' + (r.width < 600 ? 3 : 5) + '"'));
     api.setMode(540); // glisser = faire tourner la vue
     plier(valeur);
   }
-  function choisir(i) {
-    choix = i; menu.selectedIndex = i; id('info').textContent = P[i].info;
+  function choisir(i) { // -1 : aucun solide choisi, ils sont tous affichés
+    choix = i; menu.selectedIndex = i + 1; id('info').textContent = i < 0 ? '\u00a0' : P[i].info;
+    [curseur, id('plier'), id('dessus'), id('biais')].forEach(function (e) { e.disabled = i < 0; });
     [].forEach.call(id('choix').children, function (b, j) { b.setAttribute('aria-pressed', i === j); });
     arreter(); sens = 1; plier(0); if (api) dessiner();
   }
   function dire(t) { id('message').textContent = t; }
   function lancer(suite) {
-    if (api) return suite && suite();
+    if (api) { id('attente').hidden = true; return suite && suite(); }
     if (demande) return; demande = true; dire('Chargement…');
-    function echec() { demande = false; dire('GeoGebra n’a pas pu se charger. Vérifiez la connexion, puis réessayez.'); }
+    function echec() { demande = false; choisir(-1); dire('GeoGebra n’a pas pu se charger. Vérifiez la connexion, puis réessayez.'); }
     var garde = setTimeout(echec, 45000), sc = document.createElement('script');
     sc.src = 'https://www.geogebra.org/apps/deployggb.js'; sc.onerror = function () { clearTimeout(garde); echec(); };
     sc.onload = function () {
       var r = scene.getBoundingClientRect(), v = id('vue'); v.textContent = ''; var d = document.createElement('div'); d.id = 'ggb'; v.appendChild(d);
       new window.GGBApplet({ appName: 'classic', perspective: 'T', language: 'fr', width: Math.floor(r.width), height: Math.floor(r.height), borderColor: '#ffffff', preventFocus: true,
         showToolBar: false, showMenuBar: false, showAlgebraInput: false, showResetIcon: false, showZoomButtons: false, showFullscreenButton: false, enableRightClick: false, enableLabelDrags: false, errorDialogsActive: false,
-        appletOnLoad: function (a) { clearTimeout(garde); api = a; dessiner(); setTimeout(function () { id('attente').hidden = true; if (suite) suite(); }, 300); } }, true).inject('ggb');
+        appletOnLoad: function (a) { clearTimeout(garde); api = a; if (choix < 0) return; dessiner(); setTimeout(function () { id('attente').hidden = true; if (suite) suite(); }, 300); } }, true).inject('ggb');
     };
     document.head.appendChild(sc);
   }
 
+  var aucun = document.createElement('option'); aucun.textContent = 'Choisir un solide'; aucun.disabled = aucun.hidden = true; menu.appendChild(aucun);
   P.forEach(function (s, i) {
     var b = document.createElement('button'), o = document.createElement('option'); b.type = 'button'; b.textContent = o.textContent = s.nom;
     b.onclick = function () { choisir(i); lancer(); }; id('choix').appendChild(b); menu.appendChild(o);
     var g = document.createElement('button'), im = document.createElement('img'); g.type = 'button'; g.title = im.alt = s.nom; im.src = 'gif/' + s.gif + '.gif'; im.width = 300; im.height = 250; g.onclick = b.onclick; g.appendChild(im); id('images').appendChild(g);
   });
-  menu.onchange = function () { choisir(menu.selectedIndex); lancer(); };
+  menu.onchange = function () { choisir(menu.selectedIndex - 1); lancer(); };
   curseur.oninput = function () { arreter(); plier(+curseur.value); lancer(); };
   id('plier').onclick = function () { if (image) { arreter(); plier(valeur); } else lancer(animer); };
   id('dessus').onclick = function () { lancer(function () { api.evalCommand('SetViewDirection(Vector((0, 0, -1)))'); }); };
@@ -109,7 +112,7 @@ button, #menu { min-height: 38px; padding: 5px 14px; border: 1px solid #b5b5b5; 
   var attente; addEventListener('resize', function () {
     clearTimeout(attente); attente = setTimeout(function () { if (!api) return; var r = scene.getBoundingClientRect(); api.setSize(Math.floor(r.width), Math.floor(r.height)); dessiner(); }, 250);
   });
-  choisir(0); dire('Cliquez sur un solide pour le plier vous-même.');
+  choisir(-1); dire('Cliquez sur un solide pour le plier vous-même.');
 })();
 </script>
 </body>
