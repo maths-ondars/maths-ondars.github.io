@@ -436,6 +436,22 @@ window.CATALOGUE = [
   "le": "2026-12-21"
  },
  {
+  "id": "lec5div1",
+  "niv": "5e",
+  "type": "lecons",
+  "titre": "Division et divisibilité",
+  "fichier": "5e-lecons-division-et-divisibilite.pdf",
+  "le": "2026-12-25"
+ },
+ {
+  "id": "lec5pro1",
+  "niv": "5e",
+  "type": "lecons",
+  "titre": "Proportionnalité",
+  "fichier": "5e-lecons-proportionnalite.pdf",
+  "le": "2026-12-25"
+ },
+ {
   "id": "lec5sol1",
   "niv": "5e",
   "type": "lecons",
@@ -450,6 +466,22 @@ window.CATALOGUE = [
   "titre": "Enchaînements d’opérations",
   "fichier": "5e-lecons-enchainement-d-operations.pdf",
   "le": "2026-12-21"
+ },
+ {
+  "id": "lec4rel1",
+  "niv": "4e",
+  "type": "lecons",
+  "titre": "Additionner, soustraire et multiplier des nombres relatifs",
+  "fichier": "4e-lecons-additionner-soustraire-multiplier-des-relatifs.pdf",
+  "le": "2026-12-25"
+ },
+ {
+  "id": "lec4rat1",
+  "niv": "4e",
+  "type": "lecons",
+  "titre": "Calculer et raisonner avec les nombres rationnels",
+  "fichier": "4e-lecons-nombres-rationnels.pdf",
+  "le": "2026-12-25"
  },
  {
   "id": "mxx4e8je",
@@ -538,6 +570,110 @@ window.CATALOGUE = [
   "titre": "Statistiques",
   "fichier": "5e-lecons-statistiques.pdf",
   "le": "2026-12-23"
+ },
+ {
+  "id": "lec5let1",
+  "niv": "5e",
+  "type": "lecons",
+  "titre": "La lettre en mathématiques",
+  "fichier": "5e-lecons-la-lettre-en-mathematiques.pdf",
+  "le": "2026-12-22"
+ },
+ {
+  "id": "lec5lit2",
+  "niv": "5e",
+  "type": "lecons",
+  "titre": "Calcul littéral (2e partie) : distributivité et équations",
+  "fichier": "5e-lecons-calcul-litteral-2e-partie.pdf",
+  "le": "2026-12-25"
+ },
+ {
+  "id": "lec5rel2",
+  "niv": "5e",
+  "type": "lecons",
+  "titre": "Nombres relatifs (2e partie)",
+  "fichier": "5e-lecons-nombres-relatifs-2e-partie.pdf",
+  "le": "2026-12-25"
+ },
+ {
+  "id": "lec5ang1",
+  "niv": "5e",
+  "type": "lecons",
+  "titre": "Angles et triangles",
+  "fichier": "5e-lecons-angles-et-triangles.pdf",
+  "le": "2026-12-25"
+ },
+ {
+  "id": "lec5gra1",
+  "niv": "5e",
+  "type": "lecons",
+  "titre": "Représenter une grandeur en fonction d’une autre",
+  "fichier": "5e-lecons-representer-une-grandeur-en-fonction-d-une-autre.pdf",
+  "le": "2026-12-25"
+ },
+ {
+  "id": "lec5alg1",
+  "niv": "5e",
+  "type": "lecons",
+  "titre": "Algorithmique et programmation",
+  "fichier": "5e-lecons-algorithmique-et-programmation.pdf",
+  "le": "2026-12-25"
+ },
+ {
+  "id": "lec5ang2",
+  "niv": "5e",
+  "type": "lecons",
+  "titre": "Réfléchir avec des angles",
+  "fichier": "5e-lecons-reflechir-avec-des-angles.pdf",
+  "le": "2026-12-25"
+ },
+ {
+  "id": "lec5fra1",
+  "niv": "5e",
+  "type": "lecons",
+  "titre": "Fractions",
+  "fichier": "5e-lecons-fractions.pdf",
+  "le": "2026-12-25"
+ },
+ {
+  "id": "lec5sym2",
+  "niv": "5e",
+  "type": "lecons",
+  "titre": "Symétrie centrale (2e partie)",
+  "fichier": "5e-lecons-symetrie-centrale-2e-partie.pdf",
+  "le": "2026-12-25"
+ },
+ {
+  "id": "lec5par1",
+  "niv": "5e",
+  "type": "lecons",
+  "titre": "Parallélogrammes",
+  "fichier": "5e-lecons-parallelogrammes.pdf",
+  "le": "2026-12-25"
+ },
+ {
+  "id": "lec5prb1",
+  "niv": "5e",
+  "type": "lecons",
+  "titre": "Probabilités",
+  "fichier": "5e-lecons-probabilites.pdf",
+  "le": "2026-12-25"
+ },
+ {
+  "id": "lec5dro1",
+  "niv": "5e",
+  "type": "lecons",
+  "titre": "Droites remarquables du triangle",
+  "fichier": "5e-lecons-droites-remarquables-du-triangle.pdf",
+  "le": "2026-12-25"
+ },
+ {
+  "id": "lec5per1",
+  "niv": "5e",
+  "type": "lecons",
+  "titre": "Périmètres, aires et volumes",
+  "fichier": "5e-lecons-perimetres-aires-et-volumes.pdf",
+  "le": "2026-12-25"
  },
  {
   "id": "lec4don1",
@@ -650,6 +786,38 @@ window.CATALOGUE = [
   "titre": "Trigonométrie : le cosinus",
   "fichier": "4e-lecons-trigonometrie-le-cosinus.pdf",
   "le": "2026-12-22"
+ },
+ {
+  "id": "lec4pre1",
+  "niv": "4e",
+  "type": "lecons",
+  "titre": "Nombres premiers",
+  "fichier": "4e-lecons-nombres-premiers.pdf",
+  "le": "2026-12-25"
+ },
+ {
+  "id": "lec4equ1",
+  "niv": "4e",
+  "type": "lecons",
+  "titre": "Équations du premier degré",
+  "fichier": "4e-lecons-equations-du-premier-degre.pdf",
+  "le": "2026-12-25"
+ },
+ {
+  "id": "lec4tra1",
+  "niv": "4e",
+  "type": "lecons",
+  "titre": "Translation",
+  "fichier": "4e-lecons-translation.pdf",
+  "le": "2026-12-25"
+ },
+ {
+  "id": "lec4prb1",
+  "niv": "4e",
+  "type": "lecons",
+  "titre": "Calcul de probabilités",
+  "fichier": "4e-lecons-calcul-de-probabilites.pdf",
+  "le": "2026-12-25"
  },
  {
   "id": "mxyremb1",
@@ -1169,14 +1337,6 @@ window.CATALOGUE = [
   "type": "fonctions",
   "titre": "Fonctions linéaires et affines – corrigé",
   "fichier": "3e-fonctions-lineaires-et-affines-corrige.pdf",
-  "le": "2026-12-22"
- },
- {
-  "id": "lec5let1",
-  "niv": "5e",
-  "type": "lecons",
-  "titre": "La lettre en mathématiques",
-  "fichier": "5e-lecons-la-lettre-en-mathematiques.pdf",
   "le": "2026-12-22"
  },
  {
