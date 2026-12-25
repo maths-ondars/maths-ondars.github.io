@@ -19,6 +19,7 @@ button, #menu { min-height: 38px; padding: 5px 14px; border: 1px solid #b5b5b5; 
 #scene { flex: 1; min-height: 0; margin: 8px 0; padding: 0 16px; overflow: hidden; } #figure { position: relative; margin: 0 auto; overflow: hidden; }
 #vue { position: absolute; inset: 0; } #gif div { position: absolute; overflow: hidden; } #gif img { position: absolute; display: block; max-width: none; } #gif[hidden] { display: none; }
 #avance { display: flex; align-items: center; gap: 14px; padding: 0 16px; } #avance input { flex: 1; min-width: 0; height: 30px; margin: 0; accent-color: #333; cursor: pointer; }
+#feuille { margin: 0; padding: 0 16px 14px; } #feuille a { color: inherit; } .cadre #feuille { display: none; }
 #boutons { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 6px 16px 12px; } #lire { min-width: 100px; } #message { margin: 0; color: var(--gris); font-size: 15px; } [hidden] { display: none !important; } #avance.attend { visibility: hidden; }
 @media (max-width: 760px) {
   #choix { display: none; } #menu { display: block; margin: 10px 10px 0; font-size: 17px; }
@@ -38,6 +39,7 @@ button, #menu { min-height: 38px; padding: 5px 14px; border: 1px solid #b5b5b5; 
   <button type="button" id="avant" hidden aria-label="Étape précédente">◀ Précédente</button><button type="button" id="lire" hidden>Lire</button><button type="button" id="apres" hidden aria-label="Étape suivante">Suivante ▶</button>
   <p id="message" role="status"></p>
 </div>
+<p id="feuille"><a href="pdf/5e-exercices-perspective-cavaliere-cinq-dessins-a-completer.pdf" download>Télécharger les cinq dessins à compléter (feuille A4)</a></p>
 <noscript>Activez JavaScript pour voir les animations.</noscript>
 <script src="perspective-donnees.js?v=20261225hexagone"></script>
 <script>

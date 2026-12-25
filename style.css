@@ -44,6 +44,7 @@ li a { text-decoration: none; } li a:hover { text-decoration: underline; }
 /* Exerciseur en ligne intégré (iframe) */
 .exo { margin-top: 32px; } .exo h2 { font-size: 20px; line-height: 1.3; margin: 0 0 10px; }
 .exo iframe { display: block; width: 100%; height: 575px; border: 1px solid var(--trait); overflow: hidden; } .exo p { margin: 8px 0 0; font-size: 15px; }
+.feuille { display: inline-block; margin: 6px 0 4px; padding: 7px 16px; border: 1px solid #b5b5b5; font-size: 17px; text-decoration: none; } .feuille:hover { border-color: var(--texte); }
 /* Erreurs dans les médias : filtres, exemples, explication à dérouler (mot fin et triangle plein) */
 .medias p { margin: 0; } .medias .info { color: var(--gris); font-size: 15px; } .medias > .info { margin-top: 28px; }
 .filtres { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 10px 0 14px; }
