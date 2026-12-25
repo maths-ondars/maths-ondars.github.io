@@ -1,7 +1,7 @@
 * { box-sizing: border-box; }
 :root { --texte: #1a1a1a; --gris: #595959; --trait: #dedede; }
 body { margin: 0; background: #fff; color: var(--texte); font: 17px/1.5 "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; }
-a { color: inherit; } :focus-visible { outline: 2px solid var(--texte); outline-offset: 2px; }
+a { color: inherit; text-decoration: none; } a:active { text-decoration: underline; } :focus-visible { outline: 2px solid var(--texte); outline-offset: 2px; }
 /* Bandeau et contenu : toute la largeur de l'écran, avec une marge qui suit sa taille */
 .titre, #themes, main { padding-left: clamp(16px, 2.5vw, 56px); padding-right: clamp(16px, 2.5vw, 56px); }
 /* Bandeau */
@@ -32,7 +32,6 @@ main { padding-top: 24px; padding-bottom: 60px; }
 /* Autant de colonnes que l'écran en permet */
 ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 540px), 1fr)); column-gap: 40px; list-style: none; margin: 0; padding: 0; }
 li { display: flex; align-items: center; justify-content: space-between; gap: 16px; border-bottom: 1px solid var(--trait); } li:hover { background: #f6f6f6; }
-li a { text-decoration: none; } li a:hover { text-decoration: underline; }
 .doc { flex: 1; min-width: 0; padding: 12px 8px; overflow-wrap: anywhere; }
 .doc.anime { display: flex; align-items: center; gap: 16px; } .anime img { flex: none; width: 96px; height: 96px; mix-blend-mode: multiply; }
 .corr { flex: none; margin-right: 8px; padding: 3px 12px; border: 1px solid #b5b5b5; background: #fff; font-size: 15px; }
@@ -44,14 +43,14 @@ li a { text-decoration: none; } li a:hover { text-decoration: underline; }
 /* Exerciseur en ligne intégré (iframe) */
 .exo { margin-top: 32px; } .exo h2 { font-size: 20px; line-height: 1.3; margin: 0 0 10px; }
 .exo iframe { display: block; width: 100%; height: 575px; border: 1px solid var(--trait); overflow: hidden; } .exo p { margin: 8px 0 0; font-size: 15px; }
-.exo .feuille { display: flex; align-items: center; gap: 16px; margin: 12px 0; font-size: 17px; } .feuille .corr { text-decoration: none; }
+.exo .feuille { display: flex; align-items: center; gap: 16px; margin: 12px 0; font-size: 17px; }
 /* Erreurs dans les médias : filtres, exemples, explication à dérouler (mot fin et triangle plein) */
 .medias p { margin: 0; } .medias .info { color: var(--gris); font-size: 15px; } .medias > .info { margin-top: 28px; }
 .filtres { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 10px 0 14px; }
 .filtres button { padding: 4px 0; border: 0; border-bottom: 2px solid transparent; background: none; color: var(--gris); font: inherit; cursor: pointer; } .filtres button:hover { color: var(--texte); }
 .filtres button[aria-pressed=true] { border-color: var(--texte); color: var(--texte); font-weight: 600; }
 .medias ul { grid-template-columns: repeat(auto-fill, minmax(min(100%, 400px), 1fr)); gap: 22px 28px; }
-.medias li { display: block; border: 0; } .medias li:hover { background: none; } .medias h2 { font-size: 17px; font-weight: 600; line-height: 1.35; margin: 8px 0 0; } .medias li .info a { text-decoration: underline; }
+.medias li { display: block; border: 0; } .medias li:hover { background: none; } .medias h2 { font-size: 17px; font-weight: 600; line-height: 1.35; margin: 8px 0 0; }
 /* L'image garde ses proportions dans un cadre commun ; agrandie, elle remplit l'écran */
 .image { container-type: size; display: flex; align-items: center; justify-content: center; width: 100%; aspect-ratio: 16 / 10; padding: 0; border: 1px solid var(--trait); background: #f3f3f3; cursor: zoom-in; }
 .image span { --r: 1.6; position: relative; flex: none; width: min(100cqw, 100cqh * var(--r)); aspect-ratio: var(--r); overflow: hidden; } .image img, .image video { position: absolute; max-width: none; pointer-events: none; }
