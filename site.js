@@ -26,12 +26,16 @@
     var ferme = !CORRIGES_OUVERTS && FICHIER_CORRIGE.test(d.fichier || '');
     var a = ferme ? el('span', d.titre) : lien(d.lien || pdf(d), d.titre); if (d.lien) { a.target = '_blank'; a.rel = 'noopener'; } a.className = ferme ? 'doc ferme' : 'doc'; if (d.gif) { a.className += ' anime'; a.insertBefore(anim(d.gif), a.firstChild); } li.appendChild(a);
     if (c) { var b = CORRIGES_OUVERTS ? lien(pdf(c), 'Corrigé') : el('span', 'Corrigé'); b.className = CORRIGES_OUVERTS ? 'corr' : 'corr ferme'; b.setAttribute('aria-label', 'Corrigé : ' + d.titre + (CORRIGES_OUVERTS ? '' : ' (bientôt disponible)')); if (!CORRIGES_OUVERTS) b.title = 'Corrigé bientôt disponible'; li.appendChild(b); }
+    // Champ « suite » : [id d'une page intégrée plus bas (iframe), texte du bouton qui y mène]
+    if (d.suite) { var v = TOUT.filter(function (x) { return x.id === d.suite[0]; })[0], s = lien(v.iframe, d.suite[1]); s.className = 'corr'; s.onclick = function (e) { var bas = document.getElementById(v.id); if (bas && !e.ctrlKey && !e.metaKey && !e.shiftKey) { e.preventDefault(); bas.scrollIntoView({ behavior: 'smooth' }); } }; li.appendChild(s); }
     return li;
   }
-  // Exerciseur en ligne (champ « iframe » du catalogue) : intégré sous la liste des feuilles
+  // Exerciseur en ligne ou page à manipuler (champ « iframe » du catalogue) : intégré sous la liste des feuilles.
+  // Facultatifs : « quoi » (texte du lien, « l’exerciseur » par défaut) et « hauteur » (en pixels, 575 par défaut)
   function cadre(d) {
-    var s = el('section'), f = el('iframe'), p = el('p'), a = lien(d.iframe, 'Ouvrir l’exerciseur dans un nouvel onglet');
-    s.className = 'exo'; s.appendChild(el('h2', d.titre));
+    var s = el('section'), f = el('iframe'), p = el('p'), a = lien(d.iframe, 'Ouvrir ' + (d.quoi || 'l’exerciseur') + ' dans un nouvel onglet');
+    if (d.hauteur) f.style.height = d.hauteur + 'px';
+    s.className = 'exo'; s.id = d.id; s.appendChild(el('h2', d.titre));
     f.src = d.iframe; f.title = d.titre; f.loading = 'lazy'; f.setAttribute('scrolling', 'no'); s.appendChild(f);
     a.target = '_blank'; a.rel = 'noopener'; p.appendChild(a); s.appendChild(p);
     return s;

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Patrons de solides à plier et à déplier – Mathématiques – Thomas Ondars</title>
+<!-- Page seule ou intégrée dans l'onglet Leçons (champ « iframe » du catalogue). Les solides sont dans patrons-donnees.js,
+     écrit par generateurs/patrons.mjs --site. GeoGebra (lourd) ne se charge que si l'élève lance la manipulation. -->
+<style>
+* { box-sizing: border-box; }
+:root { --texte: #1a1a1a; --gris: #595959; --trait: #dedede; }
+html, body { height: 100%; } body { margin: 0; display: flex; flex-direction: column; min-height: 460px; background: #fff; color: var(--texte); font: 17px/1.4 "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; }
+:focus-visible { outline: 2px solid var(--texte); outline-offset: 2px; }
+header { padding: 10px 16px; border-bottom: 1px solid var(--trait); } header a { color: inherit; } .cadre header { display: none; }
+#choix { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 16px 0; } #menu { display: none; }
+button, #menu { min-height: 38px; padding: 5px 14px; border: 1px solid #b5b5b5; border-radius: 0; background: #fff; color: inherit; font: inherit; cursor: pointer; } button:hover { border-color: var(--texte); }
+#choix button { font-size: 16px; } #choix button[aria-pressed=true] { background: #333; border-color: #333; color: #fff; }
+#info { margin: 0; padding: 8px 16px 0; color: var(--gris); font-size: 16px; }
+#scene { position: relative; flex: 1; min-height: 0; margin: 6px 0; overflow: hidden; } #vue { position: absolute; inset: 0; }
+#attente { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; background: #fff; text-align: center; } #attente[hidden] { display: none; }
+#images { display: flex; align-items: flex-end; justify-content: center; gap: 6%; width: 100%; height: 60%; } #images svg { width: 24%; height: 100%; }
+#attente p { margin: 0; padding: 0 16px; color: var(--gris); } #lancer { padding: 9px 26px; background: #333; border-color: #333; color: #fff; }
+#pliage { display: flex; align-items: center; gap: 14px; padding: 4px 16px; } #pliage input { flex: 1; min-width: 0; height: 30px; margin: 0; accent-color: #333; cursor: pointer; }
+#boutons { display: flex; flex-wrap: wrap; gap: 8px; padding: 6px 16px; } #plier { min-width: 120px; }
+#aide { margin: 0; padding: 2px 16px 10px; color: var(--gris); font-size: 14px; } #aide a { color: inherit; }
+@media (max-width: 760px) {
+  #choix { display: none; } #menu { display: block; margin: 10px 10px 0; font-size: 17px; }
+  #info, #pliage, #boutons, #aide { padding-left: 10px; padding-right: 10px; } #info { font-size: 15px; }
+  #images svg { width: 60%; } #images svg + svg { display: none; }
+  #boutons button { flex: 1; padding: 5px 8px; font-size: 16px; } #plier { flex-basis: 100% !important; }
+}
+</style>
+</head>
+<body>
+<header><a href="./#lecons-5e">Mathématiques – Thomas Ondars</a></header>
+<div id="choix" role="group" aria-label="Solide"></div>
+<select id="menu" aria-label="Solide"></select>
+<p id="info"></p>
+<div id="scene"><div id="vue"></div>
+  <div id="attente"><div id="images"></div><button type="button" id="lancer">Manipuler les patrons</button><p id="message" role="status" hidden></p></div></div>
+<div id="pliage"><span>Patron</span><input type="range" id="curseur" min="0" max="100" value="0" aria-label="Pliage, du patron au solide"><span>Solide</span></div>
+<div id="boutons"><button type="button" id="plier">Plier</button><button type="button" id="dessus">Vue de dessus</button><button type="button" id="biais">Vue en perspective</button></div>
+<p id="aide">Faites tourner le solide en le faisant glisser, à la souris ou au doigt. Réalisé avec <a href="https://www.geogebra.org/" target="_blank" rel="noopener">GeoGebra</a>.</p>
+<noscript>Activez JavaScript pour manipuler les patrons.</noscript>
+<script src="patrons-donnees.js?v=20261225patrons"></script>
+<script>
+(function () {
+  var P = window.PATRONS, api = null, demande = false, choix = 0, valeur = 0, sens = 1, image = 0;
+  function id(n) { return document.getElementById(n); }
+  var scene = id('scene'), curseur = id('curseur'), menu = id('menu');
+  if (window.self !== window.top) document.body.className = 'cadre';
+
+  function plier(v) {
+    valeur = Math.max(0, Math.min(100, v)); curseur.value = valeur;
+    if (api) api.setValue('pliage', valeur);
+    id('plier').textContent = image ? 'Pause' : valeur >= 100 ? 'Déplier' : valeur <= 0 ? 'Plier' : sens > 0 ? 'Plier' : 'Déplier';
+  }
+  function arreter() { cancelAnimationFrame(image); image = 0; }
+  function animer() { // 5 secondes d'un bout à l'autre
+    if (valeur >= 100) sens = -1; if (valeur <= 0) sens = 1;
+    var avant = 0;
+    image = requestAnimationFrame(function pas(t) {
+      var v = valeur + (avant ? sens * Math.min(t - avant, 250) / 50 : 0); avant = t;
+      if (sens > 0 ? v >= 100 : v <= 0) arreter(); else image = requestAnimationFrame(pas);
+      plier(v);
+    });
+    plier(valeur);
+  }
+  // La figure est rechargée avec une échelle adaptée à la place disponible
+  function dessiner() {
+    var s = P[choix], r = scene.getBoundingClientRect();
+    api.setXML(s.xml.replace('ECHELLE', .92 * Math.min(r.width / s.l, r.height / s.h)).replace(/thickness="5"/g, 'thickness="' + (r.width < 600 ? 3 : 5) + '"'));
+    api.setMode(540); // glisser = faire tourner la vue
+    plier(valeur);
+  }
+  function choisir(i) {
+    choix = i; menu.selectedIndex = i; id('info').textContent = P[i].info;
+    [].forEach.call(id('choix').children, function (b, j) { b.setAttribute('aria-pressed', i === j); });
+    arreter(); sens = 1; plier(0); if (api) dessiner();
+  }
+  function dire(t) { var m = id('message'); m.textContent = t; m.hidden = !t; }
+  function lancer(suite) {
+    if (api) return suite && suite();
+    if (demande) return; demande = true; id('lancer').hidden = true; dire('Chargement…');
+    function echec() { demande = false; id('lancer').hidden = false; dire('GeoGebra n’a pas pu se charger. Vérifiez la connexion, puis réessayez.'); }
+    var garde = setTimeout(echec, 45000), sc = document.createElement('script');
+    sc.src = 'https://www.geogebra.org/apps/deployggb.js'; sc.onerror = function () { clearTimeout(garde); echec(); };
+    sc.onload = function () {
+      var r = scene.getBoundingClientRect(), v = id('vue'); v.textContent = ''; var d = document.createElement('div'); d.id = 'ggb'; v.appendChild(d);
+      new window.GGBApplet({ appName: 'classic', perspective: 'T', language: 'fr', width: Math.floor(r.width), height: Math.floor(r.height), borderColor: '#ffffff', preventFocus: true,
+        showToolBar: false, showMenuBar: false, showAlgebraInput: false, showResetIcon: false, showZoomButtons: false, showFullscreenButton: false, enableRightClick: false, enableLabelDrags: false, errorDialogsActive: false,
+        appletOnLoad: function (a) { clearTimeout(garde); api = a; dessiner(); setTimeout(function () { id('attente').hidden = true; if (suite) suite(); }, 300); } }, true).inject('ggb');
+    };
+    document.head.appendChild(sc);
+  }
+
+  P.forEach(function (s, i) {
+    var b = document.createElement('button'), o = document.createElement('option'); b.type = 'button'; b.textContent = o.textContent = s.nom;
+    b.onclick = function () { choisir(i); lancer(); }; id('choix').appendChild(b); menu.appendChild(o);
+  });
+  id('images').innerHTML = [0, 2, 5].map(function (i) { return P[i].apercu; }).join('');
+  menu.onchange = function () { choisir(menu.selectedIndex); lancer(); };
+  id('lancer').onclick = function () { lancer(); };
+  curseur.oninput = function () { arreter(); plier(+curseur.value); lancer(); };
+  id('plier').onclick = function () { if (image) { arreter(); plier(valeur); } else lancer(animer); };
+  id('dessus').onclick = function () { lancer(function () { api.evalCommand('SetViewDirection(Vector((0, 0, -1)))'); }); };
+  id('biais').onclick = function () { lancer(function () { api.evalCommand('SetViewDirection(Vector((' + P[choix].regard + ')))'); }); };
+  var attente; addEventListener('resize', function () {
+    clearTimeout(attente); attente = setTimeout(function () { if (!api) return; var r = scene.getBoundingClientRect(); api.setSize(Math.floor(r.width), Math.floor(r.height)); dessiner(); }, 250);
+  });
+  choisir(0);
+})();
+</script>
+</body>
+</html>

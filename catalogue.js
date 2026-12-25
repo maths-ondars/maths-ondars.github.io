@@ -457,7 +457,18 @@ window.CATALOGUE = [
   "type": "lecons",
   "titre": "Visualiser et représenter des solides",
   "fichier": "5e-lecons-visualiser-et-representer-des-solides.pdf",
+  "suite": ["lec5patr", "Patrons à plier"],
   "le": "2026-12-22"
+ },
+ {
+  "id": "lec5patr",
+  "niv": "5e",
+  "type": "lecons",
+  "titre": "Patrons de solides à plier et à déplier",
+  "iframe": "patrons.html",
+  "quoi": "les patrons",
+  "hauteur": 660,
+  "le": "2026-12-25"
  },
  {
   "id": "mxx4e8jd",
