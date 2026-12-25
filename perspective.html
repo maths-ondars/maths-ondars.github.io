@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dessiner un solide en perspective cavalière – Mathématiques – Thomas Ondars</title>
+<!-- Page seule ou intégrée dans l'onglet Leçons (champ « iframe » du catalogue). Les solides sont dans perspective-donnees.js,
+     écrit par generateurs/perspective.mjs --site. L'animation est d'abord un GIF ; GeoGebra (lourd) ne se charge que pour avancer étape par étape. -->
+<style>
+* { box-sizing: border-box; }
+:root { --texte: #1a1a1a; --gris: #595959; --trait: #dedede; }
+html, body { height: 100%; } body { margin: 0; display: flex; flex-direction: column; min-height: 460px; background: #fff; color: var(--texte); font: 17px/1.4 "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; }
+:focus-visible { outline: 2px solid var(--texte); outline-offset: 2px; }
+header { padding: 10px 16px; border-bottom: 1px solid var(--trait); } header a { color: inherit; } .cadre header { display: none; }
+#choix { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 16px 0; } #menu { display: none; }
+button, #menu { min-height: 38px; padding: 5px 14px; border: 1px solid #b5b5b5; border-radius: 0; background: #fff; color: inherit; font: inherit; cursor: pointer; } button:hover { border-color: var(--texte); }
+#choix button { font-size: 16px; } #choix button[aria-pressed=true] { background: #333; border-color: #333; color: #fff; }
+/* La figure : 1280 × 780 (explication à gauche, dessin à droite) ou, sur un téléphone, 840 × 1200 (explication sous le dessin) */
+#scene { flex: 1; min-height: 0; margin: 8px 0; padding: 0 16px; overflow: hidden; } #figure { position: relative; margin: 0 auto; overflow: hidden; }
+#vue { position: absolute; inset: 0; } #gif div { position: absolute; overflow: hidden; } #gif img { position: absolute; display: block; max-width: none; } #gif[hidden] { display: none; }
+#avance { display: flex; align-items: center; gap: 14px; padding: 0 16px; } #avance input { flex: 1; min-width: 0; height: 30px; margin: 0; accent-color: #333; cursor: pointer; }
+#boutons { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 6px 16px 12px; } #lire { min-width: 100px; } #message { margin: 0; color: var(--gris); font-size: 15px; } [hidden] { display: none !important; } #avance.attend { visibility: hidden; }
+@media (max-width: 760px) {
+  #choix { display: none; } #menu { display: block; margin: 10px 10px 0; font-size: 17px; }
+  #scene, #avance, #boutons { padding-left: 10px; padding-right: 10px; }
+  #boutons button { flex: 1; padding: 5px 6px; font-size: 16px; } #lire { min-width: 0; } #etapes { flex-basis: 100% !important; } #message { width: 100%; text-align: center; font-size: 14px; }
+}
+</style>
+</head>
+<body>
+<header><a href="./#lecons-5e">Mathématiques – Thomas Ondars</a></header>
+<div id="choix" role="group" aria-label="Solide"></div>
+<select id="menu" aria-label="Solide"></select>
+<div id="scene"><div id="figure"><div id="vue" class="vue"></div><div id="gif"></div></div></div>
+<div id="avance" class="attend"><input type="range" id="curseur" min="0" value="0" step="0.05" aria-label="Avancement du dessin"></div>
+<div id="boutons">
+  <button type="button" id="etapes">Avancer étape par étape</button>
+  <button type="button" id="avant" hidden aria-label="Étape précédente">◀ Précédente</button><button type="button" id="lire" hidden>Lire</button><button type="button" id="apres" hidden aria-label="Étape suivante">Suivante ▶</button>
+  <p id="message" role="status"></p>
+</div>
+<noscript>Activez JavaScript pour voir les animations.</noscript>
+<script src="perspective-donnees.js?v=20261225perspective"></script>
+<script>
+(function () {
+  var P = window.PERSPECTIVE, api = null, demande = false, choix = 0, t = 0, cible = 0, image = 0, large = null, numero = 0;
+  function id(n) { return document.getElementById(n); }
+  var scene = id('scene'), figure = id('figure'), curseur = id('curseur'), menu = id('menu'), gif = id('gif');
+  if (window.self !== window.top) document.body.className = 'cadre';
+  function dire(s) { id('message').textContent = s; }
+
+  // Le GIF (ramené à 1280 × 780) : montré en entier, ou coupé en deux morceaux sur un téléphone : [départ x, y, largeur, hauteur dans le GIF, haut dans la figure, agrandissement]
+  var adresse = '';
+  function morceaux() {
+    var k = figure.offsetWidth / (large ? 1280 : 840); gif.textContent = '';
+    if (!adresse) return;
+    (large ? [[0, 0, 1280, 780, 0, 1]] : [[420, 30, 840, 720, 0, 1], [0, 335, 434, 300, 720, 1.6]]).forEach(function (m, i) {
+      var d = document.createElement('div'), im = document.createElement('img'), z = k * m[5];
+      d.style.cssText = 'left:0;top:' + m[4] * k + 'px;width:' + m[2] * z + 'px;height:' + m[3] * z + 'px';
+      im.style.cssText = 'left:' + -m[0] * z + 'px;top:' + -m[1] * z + 'px;width:' + 1280 * z + 'px;height:' + 780 * z + 'px';
+      im.alt = i ? '' : 'Les étapes du dessin : ' + P[choix].nom; im.src = adresse; d.appendChild(im); gif.appendChild(d);
+    });
+  }
+  function montrerGif() { // une adresse neuve à chaque choix : l'animation repart du début
+    var n = ++numero, f = 'gif/' + P[choix].gif + '.gif';
+    function poser(u) { if (n !== numero) return; if (/^blob:/.test(adresse)) URL.revokeObjectURL(adresse); adresse = u; morceaux(); }
+    fetch(f).then(function (r) { if (!r.ok) throw 0; return r.blob(); }).then(function (b) { poser(URL.createObjectURL(b)); }).catch(function () { poser(f); });
+  }
+
+  // Temps t de l'animation, en secondes ; elle s'arrête à l'instant « cible » (fin d'une étape ou fin du dessin)
+  function aller(v) {
+    t = Math.max(0, Math.min(P[choix].duree, v)); curseur.value = t; if (api) api.setValue('t', t);
+    id('lire').textContent = image ? 'Pause' : 'Lire'; id('avant').disabled = t <= 0; id('apres').disabled = t >= P[choix].duree;
+  }
+  function arreter() { cancelAnimationFrame(image); image = 0; }
+  function jouer(fin) {
+    arreter(); cible = fin; var prec = 0;
+    image = requestAnimationFrame(function pas(h) {
+      var v = t + (prec ? Math.min(h - prec, 250) / 1000 : 0); prec = h;
+      if (v >= cible) { v = cible; arreter(); } else image = requestAnimationFrame(pas);
+      aller(v);
+    });
+    aller(t);
+  }
+  id('lire').onclick = function () { if (image) { arreter(); aller(t); } else { if (t >= P[choix].duree - .1) aller(0); jouer(P[choix].duree); } };
+  id('apres').onclick = function () { jouer(P[choix].fins.filter(function (f) { return f > t + .1; })[0] || P[choix].duree); };
+  id('avant').onclick = function () { arreter(); aller(P[choix].fins.filter(function (f) { return f < t - .4; }).pop() || 0); };
+  curseur.oninput = function () { arreter(); aller(+curseur.value); };
+
+  function pret() { // la figure GeoGebra est chargée : elle prend la place du GIF
+    aller(t); gif.hidden = true; id('etapes').hidden = true; dire('');
+    id('avance').className = ''; ['avant', 'lire', 'apres'].forEach(function (n) { id(n).hidden = false; });
+  }
+  function echec() { demande = false; id('etapes').disabled = false; dire('GeoGebra n’a pas pu se charger. Vérifiez la connexion, puis réessayez.'); }
+  function installer() {
+    var v = id('vue'), d = document.createElement('div'), garde = setTimeout(echec, 45000); v.textContent = ''; d.id = 'ggb'; v.appendChild(d); api = null;
+    new window.GGBApplet({ appName: 'classic', language: 'fr', width: large ? 1280 : 840, height: large ? 780 : 1200, scaleContainerClass: 'vue', allowUpscale: true, borderColor: '#ffffff', preventFocus: true, ggbBase64: P[choix][large ? 'large' : 'etroit'],
+      showToolBar: false, showMenuBar: false, showAlgebraInput: false, showResetIcon: false, showZoomButtons: false, showFullscreenButton: false, enableRightClick: false, enableLabelDrags: false, enableShiftDragZoom: false, errorDialogsActive: false,
+      appletOnLoad: function (a) { clearTimeout(garde); api = a; pret(); } }, true).inject('ggb');
+  }
+  id('etapes').onclick = function () {
+    if (demande) return; demande = true; this.disabled = true; dire('Chargement…');
+    if (window.GGBApplet) return installer();
+    var sc = document.createElement('script'); sc.src = 'https://www.geogebra.org/apps/deployggb.js'; sc.onload = installer; sc.onerror = echec; document.head.appendChild(sc);
+  };
+
+  function choisir(i) {
+    choix = i; menu.selectedIndex = i; curseur.max = P[i].duree;
+    [].forEach.call(id('choix').children, function (b, j) { b.setAttribute('aria-pressed', i === j); });
+    arreter(); t = 0; if (demande) installer(); else montrerGif();
+  }
+  function cadrer() { // la figure prend toute la place disponible ; un téléphone tenu droit a sa propre disposition
+    var L = scene.clientWidth - 2 * parseFloat(getComputedStyle(scene).paddingLeft), H = scene.clientHeight, l = L >= 560 || L > H, w = l ? 1280 : 840, h = l ? 780 : 1200, k = Math.min(L / w, H / h), change = l !== large;
+    figure.style.width = Math.floor(w * k) + 'px'; figure.style.height = Math.floor(h * k) + 'px'; large = l;
+    if (demande) { if (change && window.GGBApplet) installer(); } else morceaux();
+  }
+  P.forEach(function (s, i) {
+    var b = document.createElement('button'), o = document.createElement('option'); b.type = 'button'; b.textContent = o.textContent = s.nom;
+    b.onclick = function () { choisir(i); }; id('choix').appendChild(b); menu.appendChild(o);
+  });
+  menu.onchange = function () { choisir(menu.selectedIndex); };
+  var attente; addEventListener('resize', function () { clearTimeout(attente); attente = setTimeout(cadrer, 150); });
+  cadrer(); choisir(0);
+})();
+</script>
+</body>
+</html>

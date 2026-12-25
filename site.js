@@ -30,8 +30,8 @@
     var ferme = !CORRIGES_OUVERTS && FICHIER_CORRIGE.test(d.fichier || '');
     var a = ferme ? el('span', d.titre) : lien(d.lien || pdf(d), d.titre); if (d.lien) { a.target = '_blank'; a.rel = 'noopener'; } a.className = ferme ? 'doc ferme' : 'doc'; if (d.gif) { a.className += ' anime'; a.insertBefore(anim(d.gif), a.firstChild); } li.appendChild(a);
     if (c) { var b = CORRIGES_OUVERTS ? lien(pdf(c), 'Corrigé') : el('span', 'Corrigé'); b.className = CORRIGES_OUVERTS ? 'corr' : 'corr ferme'; b.setAttribute('aria-label', 'Corrigé : ' + d.titre + (CORRIGES_OUVERTS ? '' : ' (bientôt disponible)')); if (!CORRIGES_OUVERTS) b.title = 'Corrigé bientôt disponible'; li.appendChild(b); }
-    // Champ « suite » : [id d'une page intégrée plus bas (iframe), texte du bouton qui y mène]
-    if (d.suite) { var v = TOUT.filter(function (x) { return x.id === d.suite[0]; })[0], s = lien(v.iframe, d.suite[1]); s.className = 'corr'; s.onclick = function (e) { var bas = document.getElementById(v.id); if (bas && !e.ctrlKey && !e.metaKey && !e.shiftKey) { e.preventDefault(); bas.scrollIntoView({ behavior: 'smooth' }); } }; li.appendChild(s); }
+    // Champ « suite » : [id d'une page intégrée plus bas (iframe), texte du bouton qui y mène], ou plusieurs : [[id, texte], [id, texte]] (sur un téléphone, ils passent sous le titre)
+    (!d.suite ? [] : typeof d.suite[0] === 'string' ? [d.suite] : d.suite).forEach(function (p, i) { if (i) li.className = 'deux'; var v = TOUT.filter(function (x) { return x.id === p[0]; })[0], s = lien(v.iframe, p[1]); s.className = 'corr'; s.onclick = function (e) { var bas = document.getElementById(v.id); if (bas && !e.ctrlKey && !e.metaKey && !e.shiftKey) { e.preventDefault(); bas.scrollIntoView({ behavior: 'smooth' }); } }; li.appendChild(s); });
     return li;
   }
   // Exerciseur en ligne ou page à manipuler (champ « iframe » du catalogue) : intégré sous la liste des feuilles.

@@ -457,8 +457,18 @@ window.CATALOGUE = [
   "type": "lecons",
   "titre": "Visualiser et représenter des solides",
   "fichier": "5e-lecons-visualiser-et-representer-des-solides.pdf",
-  "suite": ["lec5patr", "Patrons à plier"],
+  "suite": [["lec5pers", "Perspective animée"], ["lec5patr", "Patrons à plier"]],
   "le": "2026-12-22"
+ },
+ {
+  "id": "lec5pers",
+  "niv": "5e",
+  "type": "lecons",
+  "titre": "Dessiner un solide en perspective cavalière, étape par étape",
+  "iframe": "perspective.html",
+  "quoi": "les animations",
+  "hauteur": 720,
+  "le": "2026-12-25"
  },
  {
   "id": "lec5patr",
