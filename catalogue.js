@@ -503,6 +503,38 @@ window.CATALOGUE = [
   "le": "2026-12-21"
  },
  {
+  "id": "lec6ent1",
+  "niv": "6e",
+  "type": "lecons",
+  "titre": "Nombres entiers, gestion de données",
+  "fichier": "6e-lecons-nombres-entiers-gestion-de-donnees.pdf",
+  "le": "2026-12-25"
+ },
+ {
+  "id": "lec6dro1",
+  "niv": "6e",
+  "type": "lecons",
+  "titre": "Droites, distances, règle graduée",
+  "fichier": "6e-lecons-droites-distances-regle-graduee.pdf",
+  "le": "2026-12-25"
+ },
+ {
+  "id": "lec6cal1",
+  "niv": "6e",
+  "type": "lecons",
+  "titre": "Calculer avec des nombres entiers",
+  "fichier": "6e-lecons-calculer-avec-des-nombres-entiers.pdf",
+  "le": "2026-12-25"
+ },
+ {
+  "id": "lec6com1",
+  "niv": "6e",
+  "type": "lecons",
+  "titre": "Distance et compas",
+  "fichier": "6e-lecons-distance-et-compas.pdf",
+  "le": "2026-12-25"
+ },
+ {
   "id": "lec6dec1",
   "niv": "6e",
   "type": "lecons",
@@ -557,6 +589,70 @@ window.CATALOGUE = [
   "titre": "Triangles et longueurs",
   "fichier": "6e-lecons-triangles-et-longueurs.pdf",
   "le": "2026-12-23"
+ },
+ {
+  "id": "lec6div1",
+  "niv": "6e",
+  "type": "lecons",
+  "titre": "La division",
+  "fichier": "6e-lecons-la-division.pdf",
+  "le": "2026-12-25"
+ },
+ {
+  "id": "lec6tri2",
+  "niv": "6e",
+  "type": "lecons",
+  "titre": "Triangles et angles",
+  "fichier": "6e-lecons-triangles-et-angles.pdf",
+  "le": "2026-12-25"
+ },
+ {
+  "id": "lec6dec4",
+  "niv": "6e",
+  "type": "lecons",
+  "titre": "Multiplier et diviser deux nombres décimaux",
+  "fichier": "6e-lecons-multiplier-et-diviser-deux-nombres-decimaux.pdf",
+  "le": "2026-12-25"
+ },
+ {
+  "id": "lec6sym1",
+  "niv": "6e",
+  "type": "lecons",
+  "titre": "Symétrie axiale",
+  "fichier": "6e-lecons-symetrie-axiale.pdf",
+  "le": "2026-12-25"
+ },
+ {
+  "id": "lec6pro1",
+  "niv": "6e",
+  "type": "lecons",
+  "titre": "La proportionnalité",
+  "fichier": "6e-lecons-la-proportionnalite.pdf",
+  "le": "2026-12-25"
+ },
+ {
+  "id": "lec6per1",
+  "niv": "6e",
+  "type": "lecons",
+  "titre": "Périmètre et aire",
+  "fichier": "6e-lecons-perimetre-et-aire.pdf",
+  "le": "2026-12-25"
+ },
+ {
+  "id": "lec6prb1",
+  "niv": "6e",
+  "type": "lecons",
+  "titre": "Probabilités",
+  "fichier": "6e-lecons-probabilites.pdf",
+  "le": "2026-12-25"
+ },
+ {
+  "id": "lec6esp1",
+  "niv": "6e",
+  "type": "lecons",
+  "titre": "Espace et temps",
+  "fichier": "6e-lecons-espace-et-temps.pdf",
+  "le": "2026-12-25"
  },
  {
   "id": "lec5rel1",
