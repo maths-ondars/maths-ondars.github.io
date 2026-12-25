@@ -719,8 +719,8 @@ window.CATALOGUE = [
   "id": "lec4div1",
   "niv": "4e",
   "type": "lecons",
-  "titre": "Diviser des fractions",
-  "fichier": "4e-lecons-diviser-des-fractions.pdf",
+  "titre": "Diviser des nombres rationnels",
+  "fichier": "4e-lecons-diviser-des-nombres-rationnels.pdf",
   "le": "2026-12-23"
  },
  {
