@@ -32,7 +32,8 @@ window.QM = (function () {
       ['J’essaie d’abord avec un carré plus petit, de 3 sur 3, puis de 4 sur 4.', { gen: -2 }],
       ['Je vois un grand carré, et un carré plus petit à enlever au milieu.', { img: -2 }],
       ['J’écris un calcul, par exemple 4 × 10 − 4.', { img: 2 }],
-      ['Je me demande déjà comment faire pour un carré de n’importe quelle taille.', { gen: 2 }]] },
+      ['Je me demande déjà comment faire pour un carré de n’importe quelle taille.', { gen: 2 }],
+      ['Je compte les carreaux du bord un par un.', { gen: -1, int: 1 }]] },
     { p: 0, q: 'Tu dois calculer 1 + 2 + 3 + … + 20. Comment commences-tu ?', r: [
       ['J’additionne dans l’ordre, tranquillement, pour ne pas me tromper.', { int: 2 }],
       ['Je calcule 1 + 2, puis 1 + 2 + 3… et je cherche ce qui se répète.', { gen: -2 }],
