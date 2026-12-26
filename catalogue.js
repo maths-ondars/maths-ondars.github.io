@@ -1800,5 +1800,13 @@ window.CATALOGUE = [
   "titre": "Les groupes · cours avec les vidéos de Maths Adultes",
   "fichier": "superieur-cours-les-groupes.pdf",
   "le": "2026-12-23"
+ },
+ {
+  "id": "supana",
+  "niv": "sup",
+  "type": "superieur",
+  "titre": "L'analyse de licence · cours avec les vidéos de Maths Adultes",
+  "fichier": "superieur-cours-analyse-licence.pdf",
+  "le": "2026-12-26"
  }
 ];
