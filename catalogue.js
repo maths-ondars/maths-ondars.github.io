@@ -1154,6 +1154,70 @@ window.CATALOGUE = [
   "le": "2026-12-22"
  },
  {
+  "id": "prop6sporte",
+  "niv": "6e",
+  "type": "proportionnalite",
+  "titre": "Pourcentages et sport",
+  "fichier": "6e-proportionnalite-pourcentages-et-sport.pdf",
+  "le": "2026-12-27"
+ },
+ {
+  "id": "prop6sportc",
+  "niv": "6e",
+  "type": "proportionnalite",
+  "titre": "Pourcentages et sport – corrigé",
+  "fichier": "6e-proportionnalite-pourcentages-et-sport-corrige.pdf",
+  "le": "2026-12-27"
+ },
+ {
+  "id": "prop5sporte",
+  "niv": "5e",
+  "type": "proportionnalite",
+  "titre": "Pourcentages et sport",
+  "fichier": "5e-proportionnalite-pourcentages-et-sport.pdf",
+  "le": "2026-12-27"
+ },
+ {
+  "id": "prop5sportc",
+  "niv": "5e",
+  "type": "proportionnalite",
+  "titre": "Pourcentages et sport – corrigé",
+  "fichier": "5e-proportionnalite-pourcentages-et-sport-corrige.pdf",
+  "le": "2026-12-27"
+ },
+ {
+  "id": "prop4sporte",
+  "niv": "4e",
+  "type": "proportionnalite",
+  "titre": "Pourcentages et sport",
+  "fichier": "4e-proportionnalite-pourcentages-et-sport.pdf",
+  "le": "2026-12-27"
+ },
+ {
+  "id": "prop4sportc",
+  "niv": "4e",
+  "type": "proportionnalite",
+  "titre": "Pourcentages et sport – corrigé",
+  "fichier": "4e-proportionnalite-pourcentages-et-sport-corrige.pdf",
+  "le": "2026-12-27"
+ },
+ {
+  "id": "prop3sporte",
+  "niv": "3e",
+  "type": "proportionnalite",
+  "titre": "Pourcentages et sport",
+  "fichier": "3e-proportionnalite-pourcentages-et-sport.pdf",
+  "le": "2026-12-27"
+ },
+ {
+  "id": "prop3sportc",
+  "niv": "3e",
+  "type": "proportionnalite",
+  "titre": "Pourcentages et sport – corrigé",
+  "fichier": "3e-proportionnalite-pourcentages-et-sport-corrige.pdf",
+  "le": "2026-12-27"
+ },
+ {
   "id": "lit4eq1e",
   "niv": "4e",
   "type": "litteral",
