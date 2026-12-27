@@ -1810,6 +1810,14 @@ window.CATALOGUE = [
   "le": "2026-12-26"
  },
  {
+  "id": "supprofi",
+  "niv": "sup",
+  "type": "superieur",
+  "titre": "Probabilités et marchés financiers · cours avec vidéos",
+  "fichier": "superieur-cours-probabilites-marches-financiers.pdf",
+  "le": "2026-12-27"
+ },
+ {
   "id": "pythadd",
   "niv": "enfants",
   "type": "enfants",
