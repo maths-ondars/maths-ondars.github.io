@@ -1882,11 +1882,29 @@ window.CATALOGUE = [
   "le": "2026-12-27"
  },
  {
+  "id": "pythadd",
+  "niv": "enfants",
+  "type": "enfants",
+  "titre": "Pyth et Agora · J’additionne",
+  "video": "pyth-agora-additionner-2",
+  "info": "Premières additions, jusqu’à 8 · 2 min 47 · voix de synthèse : Pocket TTS (Kyutai)",
+  "le": "2026-12-27"
+ },
+ {
+  "id": "pythcompte20",
+  "niv": "enfants",
+  "type": "enfants",
+  "titre": "Pyth et Agora · Je compte de 5 à 20",
+  "video": "pyth-agora-compter-20-2",
+  "info": "Compter en additionnant, puis avec trois nombres · 3 min 19 · voix de synthèse : Pocket TTS (Kyutai)",
+  "le": "2026-12-27"
+ },
+ {
   "id": "pythadd20",
   "niv": "enfants",
   "type": "enfants",
   "titre": "Pyth et Agora · J’additionne jusqu’à 20",
-  "video": "pyth-agora-additionner-20",
+  "video": "pyth-agora-additionner-20-2",
   "info": "Additions jusqu’à 20, puis avec trois nombres · 3 min 56 · voix de synthèse : Pocket TTS (Kyutai)",
   "le": "2026-12-27"
  }
