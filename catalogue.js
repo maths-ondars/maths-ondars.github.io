@@ -1808,5 +1808,14 @@ window.CATALOGUE = [
   "titre": "L'analyse de licence · cours avec les vidéos de Maths Adultes",
   "fichier": "superieur-cours-analyse-licence.pdf",
   "le": "2026-12-26"
+ },
+ {
+  "id": "pythadd",
+  "niv": "enfants",
+  "type": "enfants",
+  "titre": "Pyth la perruche · J’additionne",
+  "video": "pyth-additionner",
+  "info": "Premières additions · 2 min 41 · voix de synthèse : Pocket TTS (Kyutai)",
+  "le": "2026-12-27"
  }
 ];
