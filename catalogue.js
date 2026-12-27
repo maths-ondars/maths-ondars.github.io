@@ -1813,9 +1813,18 @@ window.CATALOGUE = [
   "id": "pythadd",
   "niv": "enfants",
   "type": "enfants",
-  "titre": "Pyth la perruche · J’additionne",
-  "video": "pyth-additionner",
-  "info": "Premières additions · 2 min 41 · voix de synthèse : Pocket TTS (Kyutai)",
+  "titre": "Pyth et Agora · J’additionne",
+  "video": "pyth-agora-additionner",
+  "info": "Premières additions, jusqu’à 8 · 2 min 44 · voix de synthèse : Pocket TTS (Kyutai)",
+  "le": "2026-12-27"
+ },
+ {
+  "id": "pythcompte20",
+  "niv": "enfants",
+  "type": "enfants",
+  "titre": "Pyth et Agora · Je compte de 5 à 20",
+  "video": "pyth-agora-compter-20",
+  "info": "Compter en additionnant, puis avec trois nombres · 3 min 12 · voix de synthèse : Pocket TTS (Kyutai)",
   "le": "2026-12-27"
  }
 ];
