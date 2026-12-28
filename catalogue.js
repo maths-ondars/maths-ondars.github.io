@@ -1893,6 +1893,15 @@ window.CATALOGUE = [
   "le": "2026-12-27"
  },
  {
+  "id": "pythnombres",
+  "niv": "enfants",
+  "type": "enfants",
+  "titre": "Pyth et Agora · Les nombres, jusqu’à 10, puis 20",
+  "video": "pyth-agora-les-nombres",
+  "info": "Sans aucun signe, un oiseau se pose à chaque nombre · 4 min 20 · voix de synthèse : Pocket TTS (Kyutai)",
+  "le": "2026-12-28"
+ },
+ {
   "id": "pythtout",
   "niv": "enfants",
   "type": "enfants",
