@@ -1882,6 +1882,33 @@ window.CATALOGUE = [
   "le": "2026-12-27"
  },
  {
+  "id": "pythtout",
+  "niv": "enfants",
+  "type": "enfants",
+  "titre": "Pyth et Agora · Combien en tout ?",
+  "video": "pyth-agora-combien-en-tout",
+  "info": "Vers 4 ans, sans aucun signe, jusqu’à 8 · 3 min 24 · voix de synthèse : Pocket TTS (Kyutai)",
+  "le": "2026-12-28"
+ },
+ {
+  "id": "pythtout20",
+  "niv": "enfants",
+  "type": "enfants",
+  "titre": "Pyth et Agora · Combien en tout ? Jusqu’à 20",
+  "video": "pyth-agora-combien-en-tout-20",
+  "info": "Sans aucun signe, on compte jusqu’à 20 · 4 min 31 · voix de synthèse : Pocket TTS (Kyutai)",
+  "le": "2026-12-28"
+ },
+ {
+  "id": "pythreste",
+  "niv": "enfants",
+  "type": "enfants",
+  "titre": "Pyth et Agora · Combien en reste-t-il ?",
+  "video": "pyth-agora-combien-en-reste-t-il",
+  "info": "Vers 4 ans, sans aucun signe, jusqu’à 7 · 3 min 11 · voix de synthèse : Pocket TTS (Kyutai)",
+  "le": "2026-12-28"
+ },
+ {
   "id": "pythadd",
   "niv": "enfants",
   "type": "enfants",
