@@ -695,7 +695,18 @@ window.CATALOGUE = [
   "type": "lecons",
   "titre": "La lettre en mathématiques",
   "fichier": "5e-lecons-la-lettre-en-mathematiques.pdf",
+  "suite": ["lec5lett", "Figures à manipuler"],
   "le": "2026-12-22"
+ },
+ {
+  "id": "lec5lett",
+  "niv": "5e",
+  "type": "lecons",
+  "titre": "Introduire la lettre : le carré bordé et le cube évidé",
+  "iframe": "lettre.html",
+  "quoi": "les figures",
+  "hauteur": 700,
+  "le": "2026-12-28"
  },
  {
   "id": "lec5lit2",

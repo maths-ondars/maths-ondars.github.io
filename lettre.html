@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Le carré bordé et le cube évidé – Mathématiques – Thomas Ondars</title>
+<!-- Page seule ou intégrée dans l'onglet Leçons (champ « iframe » du catalogue). Les deux figures sont dans lettre-donnees.js,
+     écrit par generateurs/lettre-geogebra.mjs --site. Une image les remplace au départ : GeoGebra (lourd) ne se charge qu'au premier geste de l'élève. -->
+<style>
+* { box-sizing: border-box; }
+:root { --texte: #1a1a1a; --gris: #595959; --trait: #dedede; --vif: #c44e28; }
+html, body { height: 100%; } body { margin: 0; display: flex; flex-direction: column; min-height: 640px; background: #fff; color: var(--texte); font: 17px/1.4 "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; }
+:focus-visible { outline: 2px solid var(--texte); outline-offset: 2px; } [hidden] { display: none !important; }
+header { padding: 10px 16px; border-bottom: 1px solid var(--trait); } a { color: inherit; text-decoration: none; } a:active { text-decoration: underline; } .cadre header { display: none; }
+button { min-height: 38px; padding: 5px 14px; border: 1px solid #b5b5b5; border-radius: 0; background: #fff; color: inherit; font: inherit; font-size: 16px; cursor: pointer; } button:hover { border-color: var(--texte); } button[aria-pressed=true] { background: #333; border-color: #333; color: #fff; } button:disabled, button:disabled:hover { color: #999; border-color: #e2e2e2; cursor: default; }
+input { accent-color: #333; cursor: pointer; } input[type=range] { flex: 1; min-width: 0; height: 30px; margin: 0; }
+/* À gauche les commandes et les formules, à droite la figure ; sur un téléphone, la figure se glisse entre les deux */
+main { flex: 1; min-height: 0; display: grid; grid-template: auto auto minmax(0, 1fr) / 372px minmax(0, 1fr); grid-template-areas: "choix scene" "haut scene" "bas scene"; column-gap: 12px; padding: 14px 16px 10px; }
+#choix { grid-area: choix; display: flex; gap: 8px; } #haut { grid-area: haut; padding-top: 14px; } #bas { grid-area: bas; padding-top: 10px; display: flex; flex-direction: column; }
+#scene { grid-area: scene; position: relative; min-width: 0; min-height: 0; overflow: hidden; } .vue, #image { position: absolute; inset: 0; } .vue.cachee { visibility: hidden; } #image { background: #fff; } #image svg { display: block; width: 100%; height: 100%; }
+#message { position: absolute; left: 0; right: 0; bottom: 0; margin: 0; text-align: center; color: var(--gris); font-size: 15px; pointer-events: none; }
+.ligne { display: flex; align-items: center; gap: 12px; } #haut label { display: block; } #valeur { min-width: 64px; color: var(--vif); font-size: 21px; font-weight: 600; text-align: right; }
+#facons { flex-wrap: wrap; gap: 8px; margin-top: 4px; } #facons span { flex-basis: 100%; } #facons button { padding: 5px 0; flex: 1; } #facons button:first-of-type { flex: 1.9; }
+#gestes { gap: 8px; } #gestes button { flex: 1; padding: 5px 8px; }
+#cases { display: grid; gap: 4px; margin: 14px 0 12px; } #cases label { display: flex; align-items: center; gap: 9px; cursor: pointer; } #cases input { width: 18px; height: 18px; margin: 0; flex: none; } #cases :disabled, #cases :disabled + span { color: #999; cursor: default; }
+#reponses { border-top: 1px solid var(--trait); padding-top: 10px; } #reponses p { margin: 0 0 6px; } #nombre { font-weight: 600; }
+.formule { font: 24px/1.35 Cambria, Georgia, "Times New Roman", serif; white-space: nowrap; } .formule b { color: var(--vif); font-weight: 400; } .formule i { color: var(--vif); }
+#aide { margin: auto 0 0; padding-top: 8px; color: var(--gris); font-size: 14px; }
+@media (max-width: 760px) {
+  body { min-height: 696px; } main { grid-template: auto auto minmax(0, 1fr) auto / minmax(0, 1fr); grid-template-areas: "choix" "haut" "scene" "bas"; padding: 10px 10px 6px; }
+  #choix button { flex: 1; padding: 5px 6px; } #haut { padding-top: 8px; } #haut label { font-size: 16px; } #facons { margin-top: 0; } #facons span { flex: none; font-size: 16px; } #facons button, #facons button:first-of-type { flex: 1; font-size: 15px; } #facons button:first-of-type { flex: 2; }
+  #scene { margin: 6px 0; } #bas { padding-top: 0; } #cases { grid-template-columns: auto auto; gap: 4px 10px; margin: 8px 0 6px; } #cases label { font-size: 14px; gap: 6px; } #cases input { width: 17px; height: 17px; }
+  #reponses { min-height: 122px; padding-top: 6px; font-size: 15px; } #reponses p { margin-bottom: 2px; } .formule { font-size: 21px; } #aide { font-size: 12.5px; padding-top: 4px; }
+}
+@media (max-width: 335px) { #haut label, #facons span { font-size: 14px; } #facons { gap: 2px 8px; } #facons span { flex: 0 0 100%; } #cases label { font-size: 13px; } .formule { font-size: 19px; } }
+</style>
+</head>
+<body>
+<script>if (window.self !== window.top) document.body.className = 'cadre'; // intégrée dans le site : sans en-tête</script>
+<header><a href="./#lecons-5e">Mathématiques – Thomas Ondars</a></header>
+<main>
+  <div id="choix" role="group" aria-label="Figure"></div>
+  <div id="haut">
+    <label for="taille" id="titreTaille"></label>
+    <div class="ligne"><input type="range" id="taille" step="1"><span id="valeur"></span></div>
+    <div id="facons" class="ligne" role="group" aria-label="Façons de compter"></div>
+  </div>
+  <div id="scene"><div id="image"></div><p id="message" role="status"></p></div>
+  <div id="bas">
+    <div id="gestes" class="ligne"><button type="button" id="ecarter">Écarter</button><button type="button" id="depart">Vue de départ</button></div>
+    <div id="cases"></div>
+    <div id="reponses" aria-live="polite"><p id="nombre"></p><p id="phrase"></p><p id="calcul" class="formule"></p><p id="lettre" class="formule"></p></div>
+    <p id="aide"></p>
+  </div>
+</main>
+<noscript>Activez JavaScript pour manipuler les figures.</noscript>
+<script src="lettre-donnees.js?v=20261228lettre"></script>
+<script>
+(function () {
+  var F = window.LETTRE, vues = [], choix = 0, L = 0, m = 0, ecart = 0, cible = 0, image = 0, enCours = false;
+  var voir = { nombre: false, phrase: true, calcul: true, lettre: true }; // les formules sont affichées dès qu'une façon de compter est choisie
+  function id(n) { return document.getElementById(n); }
+  var scene = id('scene'), taille = id('taille');
+  function dire(t) { id('message').textContent = t; }
+  function bouton(texte, action) { var b = document.createElement('button'); b.type = 'button'; b.textContent = texte; b.onclick = action; return b; }
+
+  // --- Panneau : la formule d'une façon de compter, avec le nombre (en couleur) puis avec la lettre L
+  function ecrire(p, formule, par, fin) {
+    p.textContent = ''; formule.split('L').forEach(function (bout, i) { if (i) { var e = document.createElement(par ? 'b' : 'i'); e.textContent = par || 'L'; p.appendChild(e); } p.appendChild(document.createTextNode(bout.replace(/ /g, '\u00a0'))); });
+    if (fin) p.appendChild(document.createTextNode(fin));
+  }
+  function panneau() {
+    var f = F[choix], q = f.facons[m - 1], n = f.total[0] * L + f.total[1];
+    id('valeur').textContent = (voir.lettre && m ? 'L = ' : '') + L; taille.value = L;
+    [].forEach.call(id('facons').querySelectorAll('button'), function (b, i) { b.setAttribute('aria-pressed', i === m); });
+    [].forEach.call(id('cases').querySelectorAll('input'), function (c, i) { c.disabled = i && !m; }); // sans façon de compter, il n'y a rien à expliquer
+    id('ecarter').disabled = !m; id('ecarter').textContent = cible ? 'Rassembler' : 'Écarter';
+    id('nombre').hidden = !voir.nombre; id('nombre').textContent = 'Nombre de ' + f.objet + ' : ' + n;
+    id('phrase').hidden = !(q && voir.phrase); id('calcul').hidden = !(q && voir.calcul); id('lettre').hidden = !(q && voir.lettre);
+    if (q) { id('phrase').textContent = q.phrase; ecrire(id('calcul'), q.formule, String(L), voir.nombre ? '\u00a0=\u00a0' + n : ''); ecrire(id('lettre'), q.formule); }
+  }
+
+  // --- Figure GeoGebra : une par onglet, chargée au premier geste
+  function poser(v, n, x) { if (v.mis[n] !== x) { v.mis[n] = x; v.api.setValue(n, x); } }
+  var attendu = 0;
+  function appliquer() { // au plus une fois par image : le curseur reste fluide
+    if (attendu) return;
+    attendu = requestAnimationFrame(function () { attendu = 0; var v = vues[choix]; if (v && v.api) { poser(v, 'ecart', ecart); poser(v, 'm', m); poser(v, 'L', L); } });
+  }
+  function dessiner(v) { // figure mise à l'échelle de la place disponible
+    var f = v.f, l = scene.clientWidth, h = scene.clientHeight, u = .94 * Math.min(l, h) / f.unites * (f.dim === 3 ? .74 : 1), petit = l < 600;
+    v.api.setXML(f.xml.replace(/ECHELLE/g, u).replace('TAILLEX', l).replace('TAILLEY', h).replace('MILIEUX', l / 2).replace('MILIEUY', h / 2).replace(/thickness="5"/g, 'thickness="' + (petit ? 3 : 5) + '"').replace(/thickness="3"/g, 'thickness="' + (petit ? 2 : 3) + '"'));
+    if (f.dim === 3) v.api.setMode(540); // glisser = faire tourner la vue
+    v.mis = {}; v.l = l; v.h = h;
+    poser(v, 'ecart', ecart); poser(v, 'm', m); poser(v, 'L', L);
+  }
+  function montrer() {
+    var pret = vues[choix] && vues[choix].api;
+    vues.forEach(function (v, i) { if (v) v.div.className = 'vue' + (i === choix && v.api ? '' : ' cachee'); });
+    id('image').hidden = !!pret; id('image').innerHTML = F[choix].image;
+  }
+  function echec() { enCours = false; vues.forEach(function (v, i) { if (v && !v.api) { v.div.remove(); vues[i] = null; } }); dire('GeoGebra n’a pas pu se charger. Vérifiez la connexion, puis réessayez.'); }
+  function installer() {
+    var i = choix, f = F[i], v = { f: f, api: null, mis: {} }, garde = setTimeout(echec, 45000), d = document.createElement('div');
+    v.div = document.createElement('div'); v.div.className = 'vue cachee'; d.id = 'ggb' + i; v.div.appendChild(d); scene.insertBefore(v.div, id('image')); vues[i] = v;
+    new window.GGBApplet({ id: 'figure' + i, appName: 'classic', perspective: f.dim === 2 ? 'G' : 'T', language: 'fr', width: scene.clientWidth, height: scene.clientHeight, borderColor: '#ffffff', preventFocus: true,
+      showToolBar: false, showMenuBar: false, showAlgebraInput: false, showResetIcon: false, showZoomButtons: false, showFullscreenButton: false, enableRightClick: false, enableLabelDrags: false, enableShiftDragZoom: f.dim === 3, errorDialogsActive: false,
+      appletOnLoad: function (a) { clearTimeout(garde); if (vues[i] !== v) return; v.api = a; enCours = false; dessiner(v); setTimeout(function () { dire(''); montrer(); if (!vues[choix]) lancer(); }, 300); } }, true).inject(d.id);
+  }
+  function lancer() {
+    if (vues[choix]) return appliquer(); if (enCours) return;
+    enCours = true; dire('Chargement…');
+    if (window.GGBApplet) return installer();
+    var s = document.createElement('script'), garde = setTimeout(echec, 45000); s.src = 'https://www.geogebra.org/apps/deployggb.js';
+    s.onload = function () { clearTimeout(garde); if (enCours) installer(); }; s.onerror = function () { clearTimeout(garde); echec(); }; document.head.appendChild(s);
+  }
+
+  // --- Gestes
+  function choisir(i) {
+    choix = i; var f = F[i]; cancelAnimationFrame(image); L = f.depart; m = 0; ecart = cible = 0;
+    [].forEach.call(id('choix').children, function (b, j) { b.setAttribute('aria-pressed', i === j); });
+    taille.min = f.min; taille.max = f.max; id('titreTaille').textContent = f.taille.replace(/ :$/, '\u00a0:'); id('cases').querySelector('span').textContent = 'Le nombre de ' + f.objet;
+    id('depart').hidden = f.dim === 2; id('aide').textContent = '';
+    if (f.dim === 3) id('aide').textContent = 'Faites tourner le cube en le faisant glisser. ';
+    id('aide').appendChild(document.createTextNode('Réalisé avec ')); var g = document.createElement('a'); g.href = 'https://www.geogebra.org/'; g.target = '_blank'; g.rel = 'noopener'; g.textContent = 'GeoGebra'; id('aide').appendChild(g); id('aide').appendChild(document.createTextNode('.'));
+    panneau(); montrer(); if (vues[i]) appliquer();
+  }
+  function facon(k) { cancelAnimationFrame(image); m = k; ecart = cible = 0; panneau(); lancer(); }
+  F.forEach(function (f, i) { id('choix').appendChild(bouton(f.titre, function () { choisir(i); if (vues.some(Boolean)) lancer(); })); });
+  var titre = document.createElement('span'); titre.textContent = 'Façons de compter\u00a0:'; id('facons').appendChild(titre);
+  ['Aucune', '1', '2', '3', '4'].forEach(function (t, k) { var b = bouton(t, function () { facon(k); }); if (k) b.setAttribute('aria-label', 'Façon de compter ' + t); id('facons').appendChild(b); });
+  [['nombre', ''], ['phrase', 'L’explication'], ['calcul', 'Le calcul'], ['lettre', 'Le calcul avec la lettre L']].forEach(function (c) {
+    var l = document.createElement('label'), e = document.createElement('input'), s = document.createElement('span'); e.type = 'checkbox'; e.checked = voir[c[0]]; s.textContent = c[1];
+    e.onchange = function () { voir[c[0]] = e.checked; panneau(); }; l.appendChild(e); l.appendChild(s); id('cases').appendChild(l);
+  });
+  taille.oninput = function () { L = +taille.value; panneau(); lancer(); };
+  id('ecarter').onclick = function () { // une seconde d'un bout à l'autre
+    cible = cible ? 0 : 100; panneau(); lancer(); cancelAnimationFrame(image); var avant = 0;
+    image = requestAnimationFrame(function pas(t) {
+      if (!vues[choix] || !vues[choix].api) { image = requestAnimationFrame(pas); return; } // GeoGebra se charge encore
+      var x = avant ? Math.min(t - avant, 250) / 10 : 0; avant = t; ecart = cible ? Math.min(100, ecart + x) : Math.max(0, ecart - x); appliquer();
+      if (ecart !== cible) image = requestAnimationFrame(pas);
+    });
+  };
+  id('depart').onclick = function () { var v = vues[choix]; if (v && v.api) dessiner(v); };
+  id('image').onclick = lancer;
+  var attente; addEventListener('resize', function () {
+    clearTimeout(attente); attente = setTimeout(function () { vues.forEach(function (v) { if (v && v.api && (v.l !== scene.clientWidth || v.h !== scene.clientHeight)) { v.api.setSize(scene.clientWidth, scene.clientHeight); dessiner(v); } }); }, 250);
+  });
+  choisir(0);
+})();
+</script>
+</body>
+</html>
