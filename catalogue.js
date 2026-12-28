@@ -1916,7 +1916,7 @@ window.CATALOGUE = [
   "type": "enfants",
   "titre": "Pyth et Agora · Combien en reste-t-il ?",
   "video": "pyth-agora-combien-en-reste-t-il",
-  "info": "Vers 4 ans, sans aucun signe, jusqu’à 7 · 3 min 11 · voix de synthèse : Pocket TTS (Kyutai)",
+  "info": "Vers 4 ans, sans aucun signe, jusqu’à 7 · 3 min 13 · voix de synthèse : Pocket TTS (Kyutai)",
   "le": "2026-12-28"
  },
  {
