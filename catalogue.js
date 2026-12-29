@@ -702,7 +702,7 @@ window.CATALOGUE = [
   "id": "lec5lett",
   "niv": "5e",
   "type": "lecons",
-  "titre": "Introduire la lettre : le carré bordé et le cube évidé",
+  "titre": "Introduire la lettre : le carré bordé et le squelette de cube",
   "iframe": "lettre.html",
   "quoi": "les figures",
   "hauteur": 700,

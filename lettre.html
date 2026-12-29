@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Le carré bordé et le cube évidé – Mathématiques – Thomas Ondars</title>
+<title>Le carré bordé et le squelette de cube – Mathématiques – Thomas Ondars</title>
 <!-- Page seule ou intégrée dans l'onglet Leçons (champ « iframe » du catalogue). Les deux figures sont dans lettre-donnees.js,
      écrit par generateurs/lettre-geogebra.mjs --site.
      Le carré est dessiné ici, en vectoriel : il reste net à tous les zooms. Le cube est une figure GeoGebra (lourd) : une image la remplace jusqu'au premier geste de l'élève. -->
@@ -56,7 +56,7 @@ main { flex: 1; min-height: 0; display: grid; grid-template: auto auto minmax(0,
   </div>
 </main>
 <noscript>Activez JavaScript pour manipuler les figures.</noscript>
-<script src="lettre-donnees.js?v=20261229zoom"></script>
+<script src="lettre-donnees.js?v=20261229squelette"></script>
 <script>
 (function () {
   var F = window.LETTRE, vues = [], choix = 0, L = 0, m = 0, ecart = 0, cible = 0, image = 0, enCours = false, pres = { k: 1, x: 0, y: 0 }; // pres = zoom sur le carré : grossissement et centre
@@ -109,7 +109,7 @@ main { flex: 1; min-height: 0; display: grid; grid-template: auto auto minmax(0,
   id('image').addEventListener('pointermove', function (e) { if (!prise) return; var u = pixels(F[choix]); centrer(prise[2] - (e.clientX - prise[0]) / u, prise[3] - (e.clientY - prise[1]) / u); appliquer(); });
   ['pointerup', 'pointercancel'].forEach(function (n) { id('image').addEventListener(n, function () { prise = null; }); });
 
-  // --- Le cube évidé : figure GeoGebra, chargée au premier geste
+  // --- Le squelette de cube : figure GeoGebra, chargée au premier geste
   function poser(v, n, x) { if (v.mis[n] !== x) { v.mis[n] = x; v.api.setValue(n, x); } }
   var attendu = 0;
   function appliquer() { // au plus une fois par image : le curseur reste fluide
