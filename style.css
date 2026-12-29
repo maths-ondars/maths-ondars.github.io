@@ -47,6 +47,7 @@ li { display: flex; align-items: center; justify-content: space-between; gap: 16
 /* Vidéos du site (onglet « Enfants ») */
 .films { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 560px), 1fr)); gap: 28px 40px; }
 .film h2 { font-size: 20px; line-height: 1.3; margin: 0 0 10px; } .film video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #f3f3f3; } .film p { margin: 8px 0 0; color: var(--gris); font-size: 15px; }
+.film img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; } .film .corr { display: inline-block; margin: 8px 0 0; }
 /* Erreurs dans les médias : filtres, exemples, explication à dérouler (mot fin et triangle plein) */
 .medias p { margin: 0; } .medias .info { color: var(--gris); font-size: 15px; } .medias > .info { margin-top: 28px; }
 .filtres { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 10px 0 14px; }

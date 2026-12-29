@@ -1893,6 +1893,15 @@ window.CATALOGUE = [
   "le": "2026-12-27"
  },
  {
+  "id": "pythjeu",
+  "niv": "enfants",
+  "type": "enfants",
+  "titre": "Pyth et Agora · En route ! (jeu)",
+  "jeu": "jeu-en-route",
+  "info": "Un nombre s’affiche : l’enfant emmène juste assez de perruches · trois niveaux, jusqu’à 10 · avec le son · voix de synthèse : Pocket TTS (Kyutai)",
+  "le": "2026-12-29"
+ },
+ {
   "id": "pythnombres",
   "niv": "enfants",
   "type": "enfants",

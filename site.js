@@ -5,7 +5,7 @@
   // « Cycle 3 » : géométrie originale, énigmes, cahiers de vacances ; les feuilles de calcul de 6e vont dans « Calcul ».
   var THEMES = [['lecons', 'Leçons', true], ['exercices', 'Exercices', true],
     ['cycle3', 'Cycle 3', true, ['6e']], ['revisions', 'Révisions', true, ['6e', '5e', '4e', '3e', '2de', '1re']], ['brevet', 'Brevet', true, ['3e']], ['bac', 'Bac', true, [['tle', 'Terminale']]], ['particuliers', 'Cours particuliers', true], ['superieur', 'Études supérieures', true, ['sup']], ['auto', 'Automatismes du brevet'], ['eval', 'Évaluations passées'], ['autre', 'Autres documents'],
-    ['enfants', 'Enfants', true, ['enfants']], // vidéos pour les plus jeunes (champ « video » du catalogue)
+    ['enfants', 'Enfants', true, ['enfants']], // vidéos et jeux pour les plus jeunes (champs « video » et « jeu » du catalogue)
     ['voir', 'À voir', true, [['tous', 'Vidéos et sites'], ['medias', 'Erreurs dans les médias']]]]; // « À voir » : liens vers d'autres sites (champ « lien » du catalogue), pour toutes les classes ; « medias » : voir medias.js
   // Types du catalogue réunis dans un même onglet ; les anciens liens (#vacances-6e, #fiche-3e, #fonctions-4e) y mènent aussi
   var REUNIS = { vacances: 'revisions', fiche: 'revisions', fonctions: 'proportionnalite', exercices: 'divers' };
@@ -52,6 +52,14 @@
     var s = el('section'), v = el('video');
     v.controls = true; v.preload = 'none'; v.poster = 'video/' + d.video + '.jpg'; v.src = 'video/' + d.video + '.mp4'; v.setAttribute('playsinline', ''); v.setAttribute('aria-label', d.titre);
     s.className = 'film'; s.id = d.id; s.appendChild(el('h2', d.titre)); s.appendChild(v); if (d.info) s.appendChild(el('p', d.info));
+    return s;
+  }
+  // Jeu du site (champ « jeu » : nom.html et son image nom.jpg), ouvert dans un nouvel onglet pour prendre tout l'écran
+  function jeu(d) {
+    var s = el('section'), a = lien(d.jeu + '.html'), i = el('img'), b = lien(d.jeu + '.html', 'Jouer'), p = el('p', d.info);
+    i.src = d.jeu + '.jpg'; i.alt = ''; i.width = 1280; i.height = 720; a.setAttribute('aria-label', 'Jouer : ' + d.titre); a.appendChild(i);
+    b.className = 'corr'; [a, b].forEach(function (x) { x.target = '_blank'; x.rel = 'noopener'; });
+    s.className = 'film'; s.id = d.id; [el('h2', d.titre), a, p, b].forEach(function (e) { s.appendChild(e); });
     return s;
   }
   // Erreurs de maths dans les médias (données : medias.js) : filtre par notion, explication à dérouler, liens vers les sources
@@ -116,12 +124,12 @@
     cls.forEach(function (c) { var a = lien('#' + (ch && docs(th[0], c[0], ch).length ? ch[0] : th[0]) + '-' + c[0], c[1]); if (!docs(th[0], c[0]).length && c[0] !== 'medias') a.className = 'vide'; if (c === cl) a.setAttribute('aria-current', 'page'); navC.appendChild(a); });
     navC.setAttribute('aria-label', th[0] === 'voir' ? 'Rubrique' : 'Classe');
     chs.forEach(function (c) { var a = lien('#' + c[0] + '-' + cl[0], c[1]); if (!docs('exercices', cl[0], c).length) a.className = 'vide'; if (c === ch) a.setAttribute('aria-current', 'page'); navH.appendChild(a); });
-    var tous = docs(th[0], cl[0], ch), cadres = tous.filter(function (d) { return d.iframe; }), films = tous.filter(function (d) { return d.video; }), L = tous.filter(function (d) { return !d.iframe && !d.video; });
+    var tous = docs(th[0], cl[0], ch), cadres = tous.filter(function (d) { return d.iframe; }), films = tous.filter(function (d) { return d.video || d.jeu; }), L = tous.filter(function (d) { return !d.iframe && !d.video && !d.jeu; });
     var seuls = L.filter(function (d) { return !CORR.test(d.titre) || !L.some(function (x) { return x.titre === d.titre.replace(CORR, ''); }); });
     if (seuls.length) { var u = el('ul'); seuls.forEach(function (d) { u.appendChild(ligne(d, L)); }); liste.appendChild(u); }
     else if (cl[0] === 'medias') liste.appendChild(medias());
     else if (!cadres.length && !films.length) { var p = el('p', 'À venir.'); p.className = 'rien'; liste.appendChild(p); }
-    if (films.length) { var fs = el('div'); fs.className = 'films'; films.forEach(function (d) { fs.appendChild(film(d)); }); liste.appendChild(fs); }
+    if (films.length) { var fs = el('div'); fs.className = 'films'; films.forEach(function (d) { fs.appendChild(d.jeu ? jeu(d) : film(d)); }); liste.appendChild(fs); }
     cadres.forEach(function (d) { liste.appendChild(cadre(d)); });
     // L'onglet choisi reste visible dans la ligne
     var o = navT.querySelector('[aria-current]'), g = o.offsetLeft - 44, dr = o.offsetLeft + o.offsetWidth + 44 - navT.clientWidth;
