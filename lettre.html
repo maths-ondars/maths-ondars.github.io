@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Le carré bordé et le cube évidé – Mathématiques – Thomas Ondars</title>
 <!-- Page seule ou intégrée dans l'onglet Leçons (champ « iframe » du catalogue). Les deux figures sont dans lettre-donnees.js,
-     écrit par generateurs/lettre-geogebra.mjs --site. Une image les remplace au départ : GeoGebra (lourd) ne se charge qu'au premier geste de l'élève. -->
+     écrit par generateurs/lettre-geogebra.mjs --site.
+     Le carré est dessiné ici, en vectoriel : il reste net à tous les zooms. Le cube est une figure GeoGebra (lourd) : une image la remplace jusqu'au premier geste de l'élève. -->
 <style>
 * { box-sizing: border-box; }
 :root { --texte: #1a1a1a; --gris: #595959; --trait: #dedede; --vif: #c44e28; }
@@ -15,9 +16,9 @@ header { padding: 10px 16px; border-bottom: 1px solid var(--trait); } a { color:
 button { min-height: 38px; padding: 5px 14px; border: 1px solid #b5b5b5; border-radius: 0; background: #fff; color: inherit; font: inherit; font-size: 16px; cursor: pointer; } button:hover { border-color: var(--texte); } button[aria-pressed=true] { background: #333; border-color: #333; color: #fff; } button:disabled, button:disabled:hover { color: #999; border-color: #e2e2e2; cursor: default; }
 input { accent-color: #333; cursor: pointer; } input[type=range] { flex: 1; min-width: 0; height: 30px; margin: 0; }
 /* À gauche les commandes et les formules, à droite la figure ; sur un téléphone, la figure se glisse entre les deux */
-main { flex: 1; min-height: 0; display: grid; grid-template: auto auto minmax(0, 1fr) / 372px minmax(0, 1fr); grid-template-areas: "choix scene" "haut scene" "bas scene"; column-gap: 12px; padding: 14px 16px 10px; }
+main { flex: 1; min-height: 0; display: grid; grid-template: auto auto minmax(0, 1fr) / clamp(310px, 42%, 372px) minmax(0, 1fr); grid-template-areas: "choix scene" "haut scene" "bas scene"; column-gap: 12px; padding: 14px 16px 10px; }
 #choix { grid-area: choix; display: flex; gap: 8px; } #haut { grid-area: haut; padding-top: 14px; } #bas { grid-area: bas; padding-top: 10px; display: flex; flex-direction: column; }
-#scene { grid-area: scene; position: relative; min-width: 0; min-height: 0; overflow: hidden; } .vue, #image { position: absolute; inset: 0; } .vue.cachee { visibility: hidden; } #image { background: #fff; } #image svg { display: block; width: 100%; height: 100%; }
+#scene { grid-area: scene; position: relative; min-width: 0; min-height: 0; overflow: hidden; } .vue, #image { position: absolute; inset: 0; } .vue.cachee { visibility: hidden; } #image { background: #fff; } #image svg { display: block; width: 100%; height: 100%; } #image.pres { cursor: grab; } #image.pres:active { cursor: grabbing; }
 #message { position: absolute; left: 0; right: 0; bottom: 0; margin: 0; text-align: center; color: var(--gris); font-size: 15px; pointer-events: none; }
 .ligne { display: flex; align-items: center; gap: 12px; } #haut label { display: block; } #valeur { min-width: 64px; color: var(--vif); font-size: 21px; font-weight: 600; text-align: right; }
 #facons { flex-wrap: wrap; gap: 8px; margin-top: 4px; } #facons span { flex-basis: 100%; } #facons button { padding: 5px 0; flex: 1; } #facons button:first-of-type { flex: 1.9; }
@@ -26,11 +27,12 @@ main { flex: 1; min-height: 0; display: grid; grid-template: auto auto minmax(0,
 #reponses { border-top: 1px solid var(--trait); padding-top: 10px; } #reponses p { margin: 0 0 6px; } #nombre { font-weight: 600; }
 .formule { font: 24px/1.35 Cambria, Georgia, "Times New Roman", serif; white-space: nowrap; } .formule b { color: var(--vif); font-weight: 400; } .formule i { color: var(--vif); }
 #aide { margin: auto 0 0; padding-top: 8px; color: var(--gris); font-size: 14px; }
-@media (max-width: 760px) {
-  body { min-height: 696px; } main { grid-template: auto auto minmax(0, 1fr) auto / minmax(0, 1fr); grid-template-areas: "choix" "haut" "scene" "bas"; padding: 10px 10px 6px; }
+@media (max-width: 900px) { .formule { font-size: 21px; } }
+@media (max-width: 680px) { /* page étroite, ou agrandie par le zoom : la figure garde toute la largeur, et la page s'allonge (voir « ajuster ») */
+  html, body { height: auto; } body { min-height: 0; } main { flex: none; grid-template: auto auto auto auto / minmax(0, 1fr); grid-template-areas: "choix" "haut" "scene" "bas"; padding: 10px 10px 6px; }
   #choix button { flex: 1; padding: 5px 6px; } #haut { padding-top: 8px; } #haut label { font-size: 16px; } #facons { margin-top: 0; } #facons span { flex: none; font-size: 16px; } #facons button, #facons button:first-of-type { flex: 1; font-size: 15px; } #facons button:first-of-type { flex: 2; }
-  #scene { margin: 6px 0; } #bas { padding-top: 0; } #cases { grid-template-columns: auto auto; gap: 4px 10px; margin: 8px 0 6px; } #cases label { font-size: 14px; gap: 6px; } #cases input { width: 17px; height: 17px; }
-  #reponses { min-height: 122px; padding-top: 6px; font-size: 15px; } #reponses p { margin-bottom: 2px; } .formule { font-size: 21px; } #aide { font-size: 12.5px; padding-top: 4px; }
+  #scene { margin: 6px 0; aspect-ratio: 1; max-height: 480px; width: 100%; } #bas { padding-top: 0; } #cases { grid-template-columns: auto auto; gap: 4px 10px; margin: 8px 0 6px; } #cases label { font-size: 14px; gap: 6px; } #cases input { width: 17px; height: 17px; }
+  #reponses { min-height: 122px; padding-top: 6px; font-size: 15px; } #reponses p { margin-bottom: 2px; } #aide { font-size: 12.5px; padding-top: 4px; }
 }
 @media (max-width: 335px) { #haut label, #facons span { font-size: 14px; } #facons { gap: 2px 8px; } #facons span { flex: 0 0 100%; } #cases label { font-size: 13px; } .formule { font-size: 19px; } }
 </style>
@@ -54,10 +56,10 @@ main { flex: 1; min-height: 0; display: grid; grid-template: auto auto minmax(0,
   </div>
 </main>
 <noscript>Activez JavaScript pour manipuler les figures.</noscript>
-<script src="lettre-donnees.js?v=20261228lettre"></script>
+<script src="lettre-donnees.js?v=20261229zoom"></script>
 <script>
 (function () {
-  var F = window.LETTRE, vues = [], choix = 0, L = 0, m = 0, ecart = 0, cible = 0, image = 0, enCours = false;
+  var F = window.LETTRE, vues = [], choix = 0, L = 0, m = 0, ecart = 0, cible = 0, image = 0, enCours = false, pres = { k: 1, x: 0, y: 0 }; // pres = zoom sur le carré : grossissement et centre
   var voir = { nombre: false, phrase: true, calcul: true, lettre: true }; // les formules sont affichées dès qu'une façon de compter est choisie
   function id(n) { return document.getElementById(n); }
   var scene = id('scene'), taille = id('taille');
@@ -74,79 +76,111 @@ main { flex: 1; min-height: 0; display: grid; grid-template: auto auto minmax(0,
     id('valeur').textContent = (voir.lettre && m ? 'L = ' : '') + L; taille.value = L;
     [].forEach.call(id('facons').querySelectorAll('button'), function (b, i) { b.setAttribute('aria-pressed', i === m); });
     [].forEach.call(id('cases').querySelectorAll('input'), function (c, i) { c.disabled = i && !m; }); // sans façon de compter, il n'y a rien à expliquer
-    id('ecarter').disabled = !m; id('ecarter').textContent = cible ? 'Rassembler' : 'Écarter';
+    id('ecarter').disabled = !m; id('ecarter').textContent = cible ? 'Rassembler' : 'Écarter'; id('depart').disabled = f.dim === 2 && pres.k === 1;
     id('nombre').hidden = !voir.nombre; id('nombre').textContent = 'Nombre de ' + f.objet + ' : ' + n;
     id('phrase').hidden = !(q && voir.phrase); id('calcul').hidden = !(q && voir.calcul); id('lettre').hidden = !(q && voir.lettre);
     if (q) { id('phrase').textContent = q.phrase; ecrire(id('calcul'), q.formule, String(L), voir.nombre ? '\u00a0=\u00a0' + n : ''); ecrire(id('lettre'), q.formule); }
   }
 
-  // --- Figure GeoGebra : une par onglet, chargée au premier geste
+  // --- Le carré bordé, en vectoriel. Un morceau = [couleur, x et y du premier carreau, x et y du dernier], chaque nombre [a, b, c] valant a L + b + c d
+  function place(f) { return (L + f.marge) / .94; } // carreaux visibles sur la largeur de la figure
+  function pixels(f) { return Math.min(scene.clientWidth, scene.clientHeight) / place(f) * pres.k; } // taille d'un carreau à l'écran
+  function tracer() {
+    var f = F[choix], d = m ? ecart / 100 * f.facons[m - 1].ecart : 0, c = place(f) / pres.k, bord = c * .5, n = function (v) { return +v.toFixed(4); };
+    var svg = f.morceaux[m].map(function (p) {
+      var q = p.slice(1).map(function (e) { return e[0] * L + e[1] + e[2] * d - L / 2; }), x = q[0], y = -q[1] - 1, l = q[2] - x + 1, h = q[3] - q[1] + 1, i, t; y -= h - 1;
+      t = 'M' + n(x) + ' ' + n(y) + 'h' + n(l) + 'v' + n(h) + 'h' + n(-l) + 'z';
+      for (i = 1; i < Math.round(l); i++) t += 'M' + n(x + i) + ' ' + n(y) + 'v' + n(h);
+      for (i = 1; i < Math.round(h); i++) t += 'M' + n(x) + ' ' + n(y + i) + 'h' + n(l);
+      return '<path fill="' + f.couleurs[p[0]] + '" d="' + t + '"/>';
+    }).join('');
+    id('image').innerHTML = '<svg viewBox="' + [pres.x - bord, pres.y - bord, c, c].map(n).join(' ') + '" stroke="' + f.trait + '" stroke-width="' + n(Math.max(.03, 1.4 / pixels(f))) + '" stroke-linejoin="round" aria-hidden="true">' + svg + '</svg>';
+    id('image').className = pres.k > 1 ? 'pres' : '';
+  }
+  function centrer(x, y) { var b = (L + F[choix].marge) / 2 * (1 - 1 / pres.k); pres.x = Math.max(-b, Math.min(b, x)); pres.y = Math.max(-b, Math.min(b, y)); }
+  scene.addEventListener('wheel', function (e) { // Ctrl + molette (ou deux doigts sur un pavé tactile) : le carré grossit autour du pointeur
+    var f = F[choix], k = Math.max(1, Math.min(12, pres.k * Math.exp(-Math.max(-60, Math.min(60, e.deltaY * (e.deltaMode ? 30 : 1))) * .006)));
+    if (f.dim !== 2 || !e.ctrlKey) return; e.preventDefault(); if (k === pres.k) return;
+    var r = scene.getBoundingClientRect(), dx = e.clientX - r.left - r.width / 2, dy = e.clientY - r.top - r.height / 2, u = pixels(f), x = pres.x + dx / u, y = pres.y + dy / u;
+    pres.k = k; u = pixels(f); centrer(x - dx / u, y - dy / u); id('depart').disabled = k === 1; appliquer();
+  }, { passive: false });
+  var prise = null; // carré grossi : on le fait glisser à la souris
+  id('image').addEventListener('pointerdown', function (e) { if (F[choix].dim === 2 && pres.k > 1 && e.pointerType === 'mouse') { prise = [e.clientX, e.clientY, pres.x, pres.y]; id('image').setPointerCapture(e.pointerId); e.preventDefault(); } });
+  id('image').addEventListener('pointermove', function (e) { if (!prise) return; var u = pixels(F[choix]); centrer(prise[2] - (e.clientX - prise[0]) / u, prise[3] - (e.clientY - prise[1]) / u); appliquer(); });
+  ['pointerup', 'pointercancel'].forEach(function (n) { id('image').addEventListener(n, function () { prise = null; }); });
+
+  // --- Le cube évidé : figure GeoGebra, chargée au premier geste
   function poser(v, n, x) { if (v.mis[n] !== x) { v.mis[n] = x; v.api.setValue(n, x); } }
   var attendu = 0;
   function appliquer() { // au plus une fois par image : le curseur reste fluide
     if (attendu) return;
-    attendu = requestAnimationFrame(function () { attendu = 0; var v = vues[choix]; if (v && v.api) { poser(v, 'ecart', ecart); poser(v, 'm', m); poser(v, 'L', L); } });
+    attendu = requestAnimationFrame(function () { attendu = 0; var v = vues[choix]; if (F[choix].dim === 2) return tracer(); if (v && v.api) { poser(v, 'ecart', ecart); poser(v, 'm', m); poser(v, 'L', L); } });
   }
   function dessiner(v) { // figure mise à l'échelle de la place disponible
-    var f = v.f, l = scene.clientWidth, h = scene.clientHeight, u = .94 * Math.min(l, h) / f.unites * (f.dim === 3 ? .74 : 1), petit = l < 600;
-    v.api.setXML(f.xml.replace(/ECHELLE/g, u).replace('TAILLEX', l).replace('TAILLEY', h).replace('MILIEUX', l / 2).replace('MILIEUY', h / 2).replace(/thickness="5"/g, 'thickness="' + (petit ? 3 : 5) + '"').replace(/thickness="3"/g, 'thickness="' + (petit ? 2 : 3) + '"'));
-    if (f.dim === 3) v.api.setMode(540); // glisser = faire tourner la vue
-    v.mis = {}; v.l = l; v.h = h;
+    var f = v.f, l = scene.clientWidth, h = scene.clientHeight, u = .94 * .74 * Math.min(l, h) / f.unites, petit = l < 600;
+    v.api.setXML(f.xml.replace(/ECHELLE/g, u).replace(/thickness="3"/g, 'thickness="' + (petit ? 2 : 3) + '"'));
+    v.api.setMode(540); // glisser = faire tourner la vue
+    v.mis = {}; v.l = l; v.h = h; v.dpr = devicePixelRatio;
     poser(v, 'ecart', ecart); poser(v, 'm', m); poser(v, 'L', L);
   }
   function montrer() {
     var pret = vues[choix] && vues[choix].api;
     vues.forEach(function (v, i) { if (v) v.div.className = 'vue' + (i === choix && v.api ? '' : ' cachee'); });
-    id('image').hidden = !!pret; id('image').innerHTML = F[choix].image;
+    if (F[choix].dim === 2) { id('image').hidden = false; return tracer(); }
+    id('image').className = ''; id('image').hidden = !!pret; id('image').innerHTML = F[choix].image;
   }
   function echec() { enCours = false; vues.forEach(function (v, i) { if (v && !v.api) { v.div.remove(); vues[i] = null; } }); dire('GeoGebra n’a pas pu se charger. Vérifiez la connexion, puis réessayez.'); }
-  function installer() {
-    var i = choix, f = F[i], v = { f: f, api: null, mis: {} }, garde = setTimeout(echec, 45000), d = document.createElement('div');
-    v.div = document.createElement('div'); v.div.className = 'vue cachee'; d.id = 'ggb' + i; v.div.appendChild(d); scene.insertBefore(v.div, id('image')); vues[i] = v;
-    new window.GGBApplet({ id: 'figure' + i, appName: 'classic', perspective: f.dim === 2 ? 'G' : 'T', language: 'fr', width: scene.clientWidth, height: scene.clientHeight, borderColor: '#ffffff', preventFocus: true,
-      showToolBar: false, showMenuBar: false, showAlgebraInput: false, showResetIcon: false, showZoomButtons: false, showFullscreenButton: false, enableRightClick: false, enableLabelDrags: false, enableShiftDragZoom: f.dim === 3, errorDialogsActive: false,
-      appletOnLoad: function (a) { clearTimeout(garde); if (vues[i] !== v) return; v.api = a; enCours = false; dessiner(v); setTimeout(function () { dire(''); montrer(); if (!vues[choix]) lancer(); }, 300); } }, true).inject(d.id);
+  var pose = 0;
+  function installer(i) {
+    var f = F[i], v = { f: f, api: null, mis: {} }, garde = setTimeout(echec, 45000), d = document.createElement('div');
+    v.div = document.createElement('div'); v.div.className = 'vue cachee'; d.id = 'ggb' + ++pose; v.div.appendChild(d); scene.insertBefore(v.div, id('image')); vues[i] = v;
+    new window.GGBApplet({ id: 'figure' + pose, appName: 'classic', perspective: 'T', language: 'fr', width: scene.clientWidth, height: scene.clientHeight, borderColor: '#ffffff', preventFocus: true, disableAutoScale: true,
+      showToolBar: false, showMenuBar: false, showAlgebraInput: false, showResetIcon: false, showZoomButtons: false, showFullscreenButton: false, enableRightClick: false, enableLabelDrags: false, enableShiftDragZoom: true, errorDialogsActive: false,
+      appletOnLoad: function (a) { clearTimeout(garde); if (vues[i] !== v) return; v.api = a; enCours = false; a.setSize(scene.clientWidth, scene.clientHeight); dessiner(v); setTimeout(function () { dire(''); montrer(); if (!vues[choix]) lancer(); }, 300); } }, true).inject(d.id);
   }
   function lancer() {
-    if (vues[choix]) return appliquer(); if (enCours) return;
-    enCours = true; dire('Chargement…');
-    if (window.GGBApplet) return installer();
+    if (vues[choix] || F[choix].dim === 2) return appliquer(); if (enCours) return dire('Chargement…');
+    enCours = true; dire('Chargement…'); var i = choix;
+    if (window.GGBApplet) return installer(i);
     var s = document.createElement('script'), garde = setTimeout(echec, 45000); s.src = 'https://www.geogebra.org/apps/deployggb.js';
-    s.onload = function () { clearTimeout(garde); if (enCours) installer(); }; s.onerror = function () { clearTimeout(garde); echec(); }; document.head.appendChild(s);
+    s.onload = function () { clearTimeout(garde); if (enCours) installer(i); }; s.onerror = function () { clearTimeout(garde); echec(); }; document.head.appendChild(s);
   }
 
   // --- Gestes
   function choisir(i) {
-    choix = i; var f = F[i]; cancelAnimationFrame(image); L = f.depart; m = 0; ecart = cible = 0;
+    choix = i; var f = F[i]; cancelAnimationFrame(image); L = f.depart; m = 0; ecart = cible = 0; pres = { k: 1, x: 0, y: 0 }; if (f.dim === 2) dire('');
     [].forEach.call(id('choix').children, function (b, j) { b.setAttribute('aria-pressed', i === j); });
     taille.min = f.min; taille.max = f.max; id('titreTaille').textContent = f.taille.replace(/ :$/, '\u00a0:'); id('cases').querySelector('span').textContent = 'Le nombre de ' + f.objet;
-    id('depart').hidden = f.dim === 2; id('aide').textContent = '';
-    if (f.dim === 3) id('aide').textContent = 'Faites tourner le cube en le faisant glisser. ';
-    id('aide').appendChild(document.createTextNode('Réalisé avec ')); var g = document.createElement('a'); g.href = 'https://www.geogebra.org/'; g.target = '_blank'; g.rel = 'noopener'; g.textContent = 'GeoGebra'; id('aide').appendChild(g); id('aide').appendChild(document.createTextNode('.'));
+    if (f.dim === 2) id('aide').textContent = 'Pour voir les carreaux de près : ' + (matchMedia('(pointer: coarse)').matches ? 'écartez deux doigts sur la figure.' : 'touche Ctrl et molette de la souris sur la figure.');
+    else { id('aide').textContent = 'Faites tourner le cube en le faisant glisser. Réalisé avec '; var g = document.createElement('a'); g.href = 'https://www.geogebra.org/'; g.target = '_blank'; g.rel = 'noopener'; g.textContent = 'GeoGebra'; id('aide').appendChild(g); id('aide').appendChild(document.createTextNode('.')); }
     panneau(); montrer(); if (vues[i]) appliquer();
   }
   function facon(k) { cancelAnimationFrame(image); m = k; ecart = cible = 0; panneau(); lancer(); }
-  F.forEach(function (f, i) { id('choix').appendChild(bouton(f.titre, function () { choisir(i); if (vues.some(Boolean)) lancer(); })); });
+  F.forEach(function (f, i) { id('choix').appendChild(bouton(f.titre, function () { choisir(i); lancer(); })); });
   var titre = document.createElement('span'); titre.textContent = 'Façons de compter\u00a0:'; id('facons').appendChild(titre);
   ['Aucune', '1', '2', '3', '4'].forEach(function (t, k) { var b = bouton(t, function () { facon(k); }); if (k) b.setAttribute('aria-label', 'Façon de compter ' + t); id('facons').appendChild(b); });
   [['nombre', ''], ['phrase', 'L’explication'], ['calcul', 'Le calcul'], ['lettre', 'Le calcul avec la lettre L']].forEach(function (c) {
     var l = document.createElement('label'), e = document.createElement('input'), s = document.createElement('span'); e.type = 'checkbox'; e.checked = voir[c[0]]; s.textContent = c[1];
     e.onchange = function () { voir[c[0]] = e.checked; panneau(); }; l.appendChild(e); l.appendChild(s); id('cases').appendChild(l);
   });
-  taille.oninput = function () { L = +taille.value; panneau(); lancer(); };
+  taille.oninput = function () { var a = L; L = +taille.value; centrer(pres.x * L / a, pres.y * L / a); panneau(); lancer(); };
   id('ecarter').onclick = function () { // une seconde d'un bout à l'autre
     cible = cible ? 0 : 100; panneau(); lancer(); cancelAnimationFrame(image); var avant = 0;
     image = requestAnimationFrame(function pas(t) {
-      if (!vues[choix] || !vues[choix].api) { image = requestAnimationFrame(pas); return; } // GeoGebra se charge encore
+      if (F[choix].dim === 3 && (!vues[choix] || !vues[choix].api)) { image = requestAnimationFrame(pas); return; } // GeoGebra se charge encore
       var x = avant ? Math.min(t - avant, 250) / 10 : 0; avant = t; ecart = cible ? Math.min(100, ecart + x) : Math.max(0, ecart - x); appliquer();
       if (ecart !== cible) image = requestAnimationFrame(pas);
     });
   };
-  id('depart').onclick = function () { var v = vues[choix]; if (v && v.api) dessiner(v); };
+  id('depart').onclick = function () { var v = vues[choix]; if (v && v.api) dessiner(v); if (F[choix].dim === 2) { pres = { k: 1, x: 0, y: 0 }; panneau(); appliquer(); } };
   id('image').onclick = lancer;
   var attente; addEventListener('resize', function () {
-    clearTimeout(attente); attente = setTimeout(function () { vues.forEach(function (v) { if (v && v.api && (v.l !== scene.clientWidth || v.h !== scene.clientHeight)) { v.api.setSize(scene.clientWidth, scene.clientHeight); dessiner(v); } }); }, 250);
+    clearTimeout(attente); attente = setTimeout(function () { if (F[choix].dim === 2) appliquer(); vues.forEach(function (v, i) { if (v && v.api && v.dpr !== devicePixelRatio) { v.div.remove(); vues[i] = null; if (i === choix) { montrer(); lancer(); } } else if (v && v.api && (v.l !== scene.clientWidth || v.h !== scene.clientHeight)) { v.api.setSize(scene.clientWidth, scene.clientHeight); dessiner(v); } }); }, 250);
   });
+  // Page étroite intégrée dans le site : le cadre prend la hauteur de la page, pour que la figure ne soit jamais tassée
+  var etroit = matchMedia('(max-width: 680px)'), hauteur = window.frameElement ? window.frameElement.style.height : '';
+  function ajuster() { if (window.frameElement) window.frameElement.style.height = etroit.matches ? Math.ceil(document.querySelector('main').getBoundingClientRect().height) + 3 + 'px' : hauteur; }
+  new ResizeObserver(ajuster).observe(document.querySelector('main'));
   choisir(0);
 })();
 </script>
