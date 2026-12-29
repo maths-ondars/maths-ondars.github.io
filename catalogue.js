@@ -1898,7 +1898,7 @@ window.CATALOGUE = [
   "type": "enfants",
   "titre": "Pyth et Agora · En route ! (jeu)",
   "jeu": "jeu-en-route",
-  "info": "Un nombre s’affiche : l’enfant emmène juste assez de perruches · trois niveaux, jusqu’à 10 · avec le son · voix de synthèse : Pocket TTS (Kyutai)",
+  "info": "Cinq niveaux : emmener juste assez de perruches (jusqu’à 5, 10, puis 20), l’addition jusqu’à 20, la soustraction avec un nuage jusqu’à 10 · avec le son · voix de synthèse : Pocket TTS (Kyutai)",
   "le": "2026-12-29"
  },
  {
