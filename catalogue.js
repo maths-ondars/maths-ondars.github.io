@@ -1907,7 +1907,7 @@ window.CATALOGUE = [
   "type": "enfants",
   "titre": "Pyth et Agora · Les nombres, jusqu’à 10, puis 20",
   "video": "pyth-agora-les-nombres",
-  "info": "Sans aucun signe, un oiseau se pose à chaque nombre · 4 min 20 · voix de synthèse : Pocket TTS (Kyutai)",
+  "info": "Sans aucun signe, un oiseau se pose à chaque nombre · 4 min 49 · voix de synthèse : Pocket TTS (Kyutai)",
   "le": "2026-12-28"
  },
  {
@@ -1916,7 +1916,7 @@ window.CATALOGUE = [
   "type": "enfants",
   "titre": "Pyth et Agora · Combien en tout ?",
   "video": "pyth-agora-combien-en-tout",
-  "info": "Vers 4 ans, sans aucun signe, jusqu’à 8 · 3 min 24 · voix de synthèse : Pocket TTS (Kyutai)",
+  "info": "Vers 4 ans, sans aucun signe, jusqu’à 8 · 3 min 23 · voix de synthèse : Pocket TTS (Kyutai)",
   "le": "2026-12-28"
  },
  {
@@ -1934,7 +1934,7 @@ window.CATALOGUE = [
   "type": "enfants",
   "titre": "Pyth et Agora · Combien en reste-t-il ?",
   "video": "pyth-agora-combien-en-reste-t-il",
-  "info": "Vers 4 ans, sans aucun signe, jusqu’à 7 · 3 min 13 · voix de synthèse : Pocket TTS (Kyutai)",
+  "info": "Vers 4 ans, sans aucun signe, jusqu’à 7 · 3 min 12 · voix de synthèse : Pocket TTS (Kyutai)",
   "le": "2026-12-28"
  },
  {
