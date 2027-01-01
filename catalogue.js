@@ -1893,6 +1893,15 @@ window.CATALOGUE = [
   "le": "2026-12-27"
  },
  {
+  "id": "pythjeux",
+  "niv": "enfants",
+  "type": "enfants",
+  "titre": "Pyth et Agora · Les jeux",
+  "jeu": "jeux",
+  "info": "Six jeux rangés par âge, d’avant 4 ans au CE1 : compter, ajouter, enlever, faire 10, les dizaines, les centaines · avec le son · voix de synthèse : Pocket TTS (Kyutai)",
+  "le": "2027-01-01"
+ },
+ {
   "id": "pythjeu",
   "niv": "enfants",
   "type": "enfants",
