@@ -1565,6 +1565,38 @@ window.CATALOGUE = [
   "le": "2026-12-22"
  },
  {
+  "id": "geo4med1e",
+  "niv": "4e",
+  "type": "exercices",
+  "titre": "Médiane et aires : 17 exercices, de la 5e à la 2de",
+  "fichier": "4e-exercices-mediane-et-aires.pdf",
+  "le": "2027-01-02"
+ },
+ {
+  "id": "geo4med1c",
+  "niv": "4e",
+  "type": "exercices",
+  "titre": "Médiane et aires : 17 exercices, de la 5e à la 2de – corrigé",
+  "fichier": "4e-exercices-mediane-et-aires-corrige.pdf",
+  "le": "2027-01-02"
+ },
+ {
+  "id": "geo4vol1e",
+  "niv": "4e",
+  "type": "exercices",
+  "titre": "Volumes et principe de Cavalieri : 18 exercices, de la 5e à la 2de",
+  "fichier": "4e-exercices-volumes-et-principe-de-cavalieri.pdf",
+  "le": "2027-01-02"
+ },
+ {
+  "id": "geo4vol1c",
+  "niv": "4e",
+  "type": "exercices",
+  "titre": "Volumes et principe de Cavalieri : 18 exercices, de la 5e à la 2de – corrigé",
+  "fichier": "4e-exercices-volumes-et-principe-de-cavalieri-corrige.pdf",
+  "le": "2027-01-02"
+ },
+ {
   "id": "vac6livae",
   "niv": "6e",
   "type": "vacances",
