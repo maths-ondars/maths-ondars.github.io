@@ -1869,6 +1869,54 @@ window.CATALOGUE = [
   "le": "2026-12-24"
  },
  {
+  "id": "upe2aop1",
+  "niv": "maths",
+  "type": "upe2a",
+  "titre": "Nombres et opérations · Feuille commune, tous niveaux",
+  "fichier": "upe2a-maths-nombres-et-operations-feuille-commune.pdf",
+  "le": "2027-01-02"
+ },
+ {
+  "id": "upe2aop2",
+  "niv": "maths",
+  "type": "upe2a",
+  "titre": "Nombres et opérations · Parcours 6e/5e",
+  "fichier": "upe2a-maths-nombres-et-operations-parcours-6e-5e.pdf",
+  "le": "2027-01-02"
+ },
+ {
+  "id": "upe2aop3",
+  "niv": "maths",
+  "type": "upe2a",
+  "titre": "Nombres et opérations · Parcours 4e/3e",
+  "fichier": "upe2a-maths-nombres-et-operations-parcours-4e-3e.pdf",
+  "le": "2027-01-02"
+ },
+ {
+  "id": "upe2aop4",
+  "niv": "maths",
+  "type": "upe2a",
+  "titre": "Nombres et opérations · Lexiques anglais, tamoul, roumain, ukrainien, arabe",
+  "fichier": "upe2a-maths-nombres-et-operations-lexiques.pdf",
+  "le": "2027-01-02"
+ },
+ {
+  "id": "upe2aop5",
+  "niv": "maths",
+  "type": "upe2a",
+  "titre": "Nombres et opérations · Évaluation, deux parcours",
+  "fichier": "upe2a-maths-nombres-et-operations-evaluation.pdf",
+  "le": "2027-01-02"
+ },
+ {
+  "id": "upe2aop6",
+  "niv": "maths",
+  "type": "upe2a",
+  "titre": "Nombres et opérations · Guide du professeur et corrigés",
+  "fichier": "upe2a-maths-nombres-et-operations-professeur-corrige.pdf",
+  "le": "2027-01-02"
+ },
+ {
   "id": "part5pri",
   "niv": "5e",
   "type": "particuliers",
